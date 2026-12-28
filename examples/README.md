@@ -1,185 +1,48 @@
 # Examples
 
-One small, real file for each security check. Open this folder in VS Code with the
-[Oopsdex extension](https://marketplace.visualstudio.com/items?itemName=ultradevx.oopsdex), then open a file:
-the risky line is underlined. Move the mouse over it to read why. Where the table says **Fix it**, press
-Ctrl+. (Cmd+. on a Mac) on the line, and Oopsdex changes it for you.
+Small, real files to try every part of Oopsdex: in the terminal, or in VS Code with the
+[Oopsdex extension](https://marketplace.visualstudio.com/items?itemName=ultradevx.oopsdex).
+They are made to have problems, so don't copy them into a real project.
 
-Without VS Code, run `oopsdex check examples` to see them all in the terminal.
-
-These files are made to be unsafe. Don't copy them into a real project.
-
-## C#
-
-| Check | File | |
+| Folder | What it shows | Try it |
 | --- | --- | --- |
-| A C# variable is put directly into an SQL query | [`csharp/sql-injection.cs`](csharp/sql-injection.cs) |  |
-| An ASP.NET page prints a variable as HTML without escaping it (XSS) | [`csharp/unescaped-output.cshtml`](csharp/unescaped-output.cshtml) |  |
-| C# doesn't check who it is talking to | [`csharp/tls-check-off.cs`](csharp/tls-check-off.cs) |  |
+| [`security/`](security) | One file for each security check, in every language Oopsdex knows. [The list](security/README.md) | Open a file in VS Code, or `oopsdex check examples/security` |
+| [`errors/`](errors) | Logs with real errors from Laravel, Node.js, Python, Docker, Git, Go, Rust and PostgreSQL | `oopsdex explain examples/errors/laravel.log` |
+| [`redact/`](redact) | A log with email addresses, IP addresses, a password and keys | `oopsdex redact examples/redact/app.log` |
+| [`addresses/`](addresses) | A small app that talks to other services, one of them without encryption | `oopsdex watch examples/addresses` |
+| [`project/`](project) | A small Laravel shop with a few problems at once | `oopsdex doctor examples/project`, or `oopsdex dashboard examples/project` |
 
-## Dart and Flutter
+## Errors
 
-| Check | File | |
-| --- | --- | --- |
-| A Dart variable is put directly into an SQL query | [`dart/sql-injection.dart`](dart/sql-injection.dart) |  |
-| Dart doesn't check who it is talking to | [`dart/tls-check-off.dart`](dart/tls-check-off.dart) | Fix it |
-| The Flutter app saves a login token without encryption | [`dart/flutter/token-not-encrypted.dart`](dart/flutter/token-not-encrypted.dart) |  |
+Each log has two or three errors that the handbook explains. In VS Code, open a log, select
+an error line, right-click and choose **Oopsdex: Explain this error**.
 
-## Firebase
+| Log | Errors in it |
+| --- | --- |
+| [`laravel.log`](errors/laravel.log) | No application key, the database refuses the connection, a view is missing |
+| [`node-app.log`](errors/node-app.log) | The port is in use, a module is missing, a promise isn't handled |
+| [`python.log`](errors/python.log) | A module is missing, a file is missing, a key is missing in a dictionary |
+| [`docker.log`](errors/docker.log) | The port is taken, Docker isn't running |
+| [`git.log`](errors/git.log) | The push is rejected, the server doesn't accept the SSH key |
+| [`go-build.log`](errors/go-build.log) | A variable isn't used, go.sum misses an entry |
+| [`rust-build.log`](errors/rust-build.log) | A value is used after it moved, the types don't match |
+| [`postgres.log`](errors/postgres.log) | The password is wrong, a table doesn't exist |
 
-| Check | File | |
-| --- | --- | --- |
-| Everybody can change this Firebase Realtime Database | [`firebase/realtime-database-open/database.rules.json`](firebase/realtime-database-open/database.rules.json) |  |
-| Everybody can change this Firebase database or its files | [`firebase/rules-open-for-everybody/firestore.rules`](firebase/rules-open-for-everybody/firestore.rules) |  |
+## Redact
 
-## Go
+`oopsdex redact examples/redact/app.log` prints the log with `[email-1]`, `[ip-1]` and
+`[hidden]` in place of the personal data and the secrets, so you can share it.
 
-| Check | File | |
-| --- | --- | --- |
-| A Go variable is put directly into an SQL query | [`go/sql-injection.go`](go/sql-injection.go) |  |
-| A Go variable is put into a shell command | [`go/shell-command.go`](go/shell-command.go) |  |
-| A visitor may be able to choose which file Go opens | [`go/file-path-from-request.go`](go/file-path-from-request.go) |  |
-| Go doesn't check who it is talking to | [`go/tls-check-off.go`](go/tls-check-off.go) |  |
-| Go prints a variable as HTML without escaping it (XSS) | [`go/unescaped-output.go`](go/unescaped-output.go) |  |
+## Addresses
 
-## Java
+`oopsdex watch examples/addresses` lists who the app talks to: three known services, one
+address without encryption, and one that is put together while the app runs.
 
-| Check | File | |
-| --- | --- | --- |
-| A Java variable is put directly into an SQL query | [`java/sql-injection.java`](java/sql-injection.java) |  |
-| A Java variable is put into a system command | [`java/shell-command.java`](java/shell-command.java) |  |
-| Java turns data from a visitor into objects | [`java/unsafe-deserialization.java`](java/unsafe-deserialization.java) |  |
+## Project
 
-## JavaScript and TypeScript
+`oopsdex doctor examples/project` checks everything at once: a possible SQL injection in the
+code, a known error in the log and an outside address. Without `--offline`, it also finds
+that the Dockerfile uses PHP 8.1, which gets no more security fixes.
 
-| Check | File | |
-| --- | --- | --- |
-| A JavaScript variable is put directly into an SQL query | [`js/node/sql-injection.js`](js/node/sql-injection.js) |  |
-| A JavaScript variable is put into a system command | [`js/node/shell-command.js`](js/node/shell-command.js) |  |
-| A React component prints HTML without escaping it (XSS) | [`js/react/unescaped-html.jsx`](js/react/unescaped-html.jsx) |  |
-| A Svelte page prints a variable as HTML without escaping it (XSS) | [`js/svelte/unescaped-html.svelte`](js/svelte/unescaped-html.svelte) |  |
-| A Vue page prints a variable as HTML without escaping it (XSS) | [`js/vue/unescaped-html.vue`](js/vue/unescaped-html.vue) |  |
-| A visitor may be able to change a MongoDB filter (NoSQL injection) | [`js/node/database-filter-from-request.js`](js/node/database-filter-from-request.js) |  |
-| A visitor may be able to choose which file Node.js opens | [`js/node/file-path-from-request.js`](js/node/file-path-from-request.js) |  |
-| A visitor may choose which address Node.js opens (SSRF) | [`js/node/address-from-request.js`](js/node/address-from-request.js) |  |
-| An Angular app switches the protection against foreign HTML off (XSS) | [`js/angular/unescaped-html.component.ts`](js/angular/unescaped-html.component.ts) |  |
-| An Express redirect goes to an address from the request | [`js/node/redirect-from-request.js`](js/node/redirect-from-request.js) |  |
-| Every website may use this API in the visitor's name | [`js/node/cors-allows-every-website.js`](js/node/cors-allows-every-website.js) |  |
-| JavaScript makes a password or token with Math.random | [`js/predictable-token.js`](js/predictable-token.js) |  |
-| JavaScript puts a variable into the page as HTML (XSS) | [`js/unescaped-html.js`](js/unescaped-html.js) |  |
-| Node.js doesn't check who it is talking to | [`js/node/tls-check-off.js`](js/node/tls-check-off.js) | Fix it |
-| Node.js reads a login token without checking its signature | [`js/node/login-token-not-checked.js`](js/node/login-token-not-checked.js) |  |
-| Scripts in the browser can read this cookie | [`js/node/cookie-readable-by-scripts.js`](js/node/cookie-readable-by-scripts.js) |  |
-| Text is run as JavaScript code | [`js/node/eval.js`](js/node/eval.js) |  |
-| The React Native app saves a login token without encryption | [`js/react-native/token-not-encrypted.jsx`](js/react-native/token-not-encrypted.jsx) |  |
-
-## Kotlin and Android
-
-| Check | File | |
-| --- | --- | --- |
-| A Kotlin variable is put directly into an SQL query | [`kotlin/sql-injection.kt`](kotlin/sql-injection.kt) |  |
-| The Android app may send data without encryption | [`kotlin/android/unencrypted-traffic/AndroidManifest.xml`](kotlin/android/unencrypted-traffic/AndroidManifest.xml) |  |
-
-## MongoDB
-
-| Check | File | |
-| --- | --- | --- |
-| The app doesn't check who its MongoDB server is | [`mongodb/tls-check-off.js`](mongodb/tls-check-off.js) | Fix it |
-
-## MySQL
-
-| Check | File | |
-| --- | --- | --- |
-| The MySQL server in Docker has no root password | [`mysql/empty-root-password/docker-compose.yml`](mysql/empty-root-password/docker-compose.yml) |  |
-
-## PHP and Laravel
-
-| Check | File | |
-| --- | --- | --- |
-| A Blade page prints a variable without escaping it (XSS) | [`php/laravel/unescaped-output.blade.php`](php/laravel/unescaped-output.blade.php) |  |
-| A PHP page prints a visitor's input without escaping it (XSS) | [`php/unescaped-output.php`](php/unescaped-output.php) |  |
-| A PHP variable is put into a system command | [`php/shell-command.php`](php/shell-command.php) |  |
-| A variable is put directly into an SQL query | [`php/sql-injection.php`](php/sql-injection.php) |  |
-| Debug mode is on in the settings for the public website | [`php/laravel/debug-mode-in-production/.env.production`](php/laravel/debug-mode-in-production/.env.production) | Fix it |
-| Laravel's debug mode is switched on in the code | [`php/laravel/debug-mode-on/config/app.php`](php/laravel/debug-mode-on/config/app.php) | Fix it |
-| PHP doesn't check who it is talking to | [`php/tls-check-off.php`](php/tls-check-off.php) | Fix it |
-| PHP saves an uploaded file under the name from the visitor | [`php/upload-keeps-name.php`](php/upload-keeps-name.php) |  |
-| PHP saves passwords with md5 or sha1 | [`php/password-with-md5.php`](php/password-with-md5.php) |  |
-| PHP sends people to an address from the request | [`php/redirect-from-request.php`](php/redirect-from-request.php) |  |
-| PHP turns input from a visitor into objects | [`php/unserialize-input.php`](php/unserialize-input.php) |  |
-| The visitor chooses which PHP file is loaded | [`php/file-from-input.php`](php/file-from-input.php) |  |
-| Visitors may be able to set every field of a model | [`php/laravel/mass-assignment.php`](php/laravel/mass-assignment.php) |  |
-
-## Passwords and keys
-
-| Check | File | |
-| --- | --- | --- |
-| A GitHub token is in the code | [`secrets/github-token.sh`](secrets/github-token.sh) |  |
-| A key for OpenAI or Anthropic is in the code | [`secrets/ai-service-key.sh`](secrets/ai-service-key.sh) |  |
-| A password is written in the code | [`secrets/password-in-code.js`](secrets/password-in-code.js) |  |
-| A password is written into a Docker image | [`secrets/password-in-dockerfile/Dockerfile`](secrets/password-in-dockerfile/Dockerfile) |  |
-| A private key is in the project | [`secrets/private-key.json`](secrets/private-key.json) |  |
-| A secret Stripe key is in the code | [`secrets/stripe-live-key.php`](secrets/stripe-live-key.php) |  |
-| A secret key is written in the code | [`secrets/key-in-code.py`](secrets/key-in-code.py) |  |
-| An AWS access key is in the code | [`secrets/aws-access-key.js`](secrets/aws-access-key.js) |  |
-| Git doesn't ignore a settings file with secrets | [`secrets/settings-file-in-git/.env`](secrets/settings-file-in-git/.env) |  |
-| The address of a database contains its password | [`secrets/password-in-address.js`](secrets/password-in-address.js) |  |
-| The secret for login tokens is written in the code | [`secrets/login-token-secret.js`](secrets/login-token-secret.js) |  |
-
-## PostgreSQL
-
-| Check | File | |
-| --- | --- | --- |
-| PostgreSQL lets everybody in without a password | [`postgres/login-without-password/pg_hba.conf`](postgres/login-without-password/pg_hba.conf) |  |
-| Row-level security is switched off for a table (Supabase) | [`postgres/row-level-security-off.sql`](postgres/row-level-security-off.sql) |  |
-
-## Python, Flask and Django
-
-| Check | File | |
-| --- | --- | --- |
-| A Django view accepts forms sent from other websites | [`python/django/csrf-exempt.py`](python/django/csrf-exempt.py) |  |
-| A Python page prints a variable without escaping it (XSS) | [`python/unescaped-output.py`](python/unescaped-output.py) |  |
-| A Python variable is put directly into an SQL query | [`python/sql-injection.py`](python/sql-injection.py) |  |
-| A Python variable is put directly into an SQL query (FastAPI) | [`python/sql-injection.fastapi.py`](python/sql-injection.fastapi.py) |  |
-| A Python variable is put into a system command | [`python/shell-command.py`](python/shell-command.py) |  |
-| Django's debug mode is switched on in the code | [`python/django/debug-mode-on/settings.py`](python/django/debug-mode-on/settings.py) |  |
-| Flask's debug mode is switched on in the code | [`python/flask-debug-mode-on.py`](python/flask-debug-mode-on.py) | Fix it |
-| Python doesn't check who it is talking to | [`python/tls-check-off.py`](python/tls-check-off.py) | Fix it |
-| Python loads YAML in a way that can run code | [`python/unsafe-yaml-load.py`](python/unsafe-yaml-load.py) | Fix it |
-| Python loads data from a visitor with pickle | [`python/pickle-from-input.py`](python/pickle-from-input.py) |  |
-| Python reads a login token without checking its signature | [`python/jwt-not-verified.py`](python/jwt-not-verified.py) |  |
-| Python saves passwords with md5 or sha1 | [`python/weak-password-hash.py`](python/weak-password-hash.py) |  |
-| Text is run as Python code | [`python/eval.py`](python/eval.py) |  |
-
-## Redis
-
-| Check | File | |
-| --- | --- | --- |
-| The Redis server accepts everybody | [`redis/open-to-the-network/redis.conf`](redis/open-to-the-network/redis.conf) |  |
-
-## Ruby and Rails
-
-| Check | File | |
-| --- | --- | --- |
-| A Ruby variable is put directly into an SQL query | [`ruby/rails/sql-injection.rb`](ruby/rails/sql-injection.rb) |  |
-| A Ruby variable is put into a system command | [`ruby/shell-command.rb`](ruby/shell-command.rb) |  |
-
-## Rust and Tauri
-
-| Check | File | |
-| --- | --- | --- |
-| A Rust variable is put directly into an SQL query | [`rust/sql-injection.rs`](rust/sql-injection.rs) |  |
-| Every website may use this Rust API from a browser | [`rust/cors-allows-every-website.rs`](rust/cors-allows-every-website.rs) |  |
-| Rust code skips a safety check | [`rust/unchecked-access.rs`](rust/unchecked-access.rs) |  |
-| Rust doesn't check who it is talking to | [`rust/tls-check-off.rs`](rust/tls-check-off.rs) |  |
-| Rust runs a command through a shell | [`rust/shell-command.rs`](rust/shell-command.rs) |  |
-| Rust saves passwords with md5 or sha1 | [`rust/password-with-md5.rs`](rust/password-with-md5.rs) |  |
-| Tauri app doesn't limit which scripts can run | [`rust/tauri/no-content-security-policy/tauri.conf.json`](rust/tauri/no-content-security-policy/tauri.conf.json) |  |
-
-## Swift
-
-| Check | File | |
-| --- | --- | --- |
-| A Swift variable is put directly into an SQL query | [`swift/sql-injection.swift`](swift/sql-injection.swift) |  |
-| The iPhone app saves a login token without encryption | [`swift/token-not-encrypted.swift`](swift/token-not-encrypted.swift) |  |
-
+The tests check that every example still shows what this page says:
+`go test ./internal/check ./internal/cli -run 'Example'`.
