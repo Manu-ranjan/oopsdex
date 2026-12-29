@@ -81,22 +81,27 @@ func ReadCode(root string, exclude Exclude, reads func(name string) bool, line f
 			return nil
 		}
 
-		code.Files++
-		ignoreNext := false
-		err = logs.EachLine(f, func(number int, text []byte) {
-			ignore := ignoreNext
-			ignoreThis, next := Ignores(name, text)
-			ignoreNext = next
-			if !ignore && !ignoreThis {
-				line(Line{name, number, text, isComment(name, text)})
-			}
-		})
-		if err != nil {
-			code.Unread = append(code.Unread, name)
-		}
+		code.read(name, f, line)
 		return nil
 	})
 	return code, err
+}
+
+// read calls line for each line of one file.
+func (code *Code) read(name string, f io.Reader, line func(Line)) {
+	code.Files++
+	ignoreNext := false
+	err := logs.EachLine(f, func(number int, text []byte) {
+		ignore := ignoreNext
+		ignoreThis, next := Ignores(name, text)
+		ignoreNext = next
+		if !ignore && !ignoreThis {
+			line(Line{name, number, text, isComment(name, text)})
+		}
+	})
+	if err != nil {
+		code.Unread = append(code.Unread, name)
+	}
 }
 
 // isText looks for a zero byte at the start, like Git does. Text has none, except in UTF-16,
