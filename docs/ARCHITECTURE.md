@@ -47,6 +47,7 @@ packages` is the exception: it reads lists of packages, and checks them against 
 | `internal/news/` | Finds new versions and security problems for the page `news/` of the website |
 | `internal/discord/` | Keeps the lists in our Discord server up to date, and tells about important news |
 | `internal/update/` | Finds out whether this copy of Oopsdex is old |
+| `packaging/aur/` | The package `oopsdex-bin` for Arch Linux. `release.yml` gives each new version to the AUR |
 | `Dockerfile` | The image `ghcr.io/ultradevx/oopsdex`. `release.yml` publishes it with `scripts/image.sh` |
 | `scripts/build-packages.sh` | Makes the `.deb` and `.rpm` packages of a release. `scripts/try-packages.sh` installs them in containers |
 | `bucket/` | The manifest for Scoop on Windows. `release.yml` opens a pull request with each new version |
