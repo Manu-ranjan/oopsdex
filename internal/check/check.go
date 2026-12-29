@@ -119,7 +119,11 @@ func run(checks []handbook.Check, ignored func(name string) bool,
 		}
 		for _, i := range use {
 			secret := checks[i].IsSecret()
-			if line.Comment && !secret || !checks[i].Finds(line.Text) || secret && ignored(line.File) {
+			code := line.Code
+			if secret {
+				code = line.Text // a password in a comment is still in the file
+			}
+			if line.Comment && !secret || !checks[i].Finds(code) || secret && ignored(line.File) {
 				continue
 			}
 			text := logs.Excerpt([]byte(hideSecrets(string(bytes.TrimSpace(line.Text)), checks)))
