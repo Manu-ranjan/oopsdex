@@ -34,6 +34,7 @@ import (
 const usage = `Oopsdex tells you what is wrong with your app, why, and how to fix it.
 
 Usage:
+  oopsdex                          open the start screen: paste an error, or choose from a menu
   oopsdex explain <file>...        explain the errors in one or more logs
   oopsdex explain "<error text>"   explain an error you paste, or search with a few words
   <command> 2>&1 | oopsdex explain explain what a command prints
@@ -137,8 +138,7 @@ func (a App) Run(args []string) int {
 		return exitFailure
 	}
 	if len(args) == 0 {
-		fmt.Fprint(stdout, usage)
-		return exitOK
+		return a.start()
 	}
 	cmd, args := args[0], args[1:]
 	own := args // without the command after "watch --" or "run --", which can have its own --help
@@ -148,13 +148,32 @@ func (a App) Run(args []string) int {
 	if cmd == "__complete" { // its arguments are only what somebody typed so far
 		own = nil
 	}
+	about := ""
 	if slices.Contains(own, "--help") || slices.Contains(own, "-h") {
-		cmd = "help"
+		about, cmd = cmd, "help"
+	}
+
+	// The others print what a program prints, or something for a program.
+	if slices.Contains([]string{"help", "--help", "-h", "explain", "doctor", "check", "packages", "list", "show", "update"}, cmd) &&
+		!slices.Contains(args, "--json") {
+		var done func()
+		stdout, done = dashboard.Colors(stdout)
+		defer done()
 	}
 
 	switch cmd {
 	case "help", "--help", "-h":
-		fmt.Fprint(stdout, usage)
+		text := commandHelp(about)
+		if about == "" && len(args) > 0 {
+			text = commandHelp(args[0]) // like "oopsdex help check"
+		}
+		switch {
+		case slices.Contains(args, "--all"):
+			text = usage
+		case text == "":
+			text = shortHelp
+		}
+		fmt.Fprint(stdout, text)
 		return exitOK
 
 	case "version", "--version":
@@ -284,7 +303,7 @@ func (a App) Run(args []string) int {
 		return fail(outage.Serve(title, list, stdout))
 	}
 
-	fmt.Fprintf(stderr, "Unknown command %q.\n\n%s", cmd, usage)
+	fmt.Fprintf(stderr, "Unknown command %q.\n\n%s", cmd, shortHelp)
 	return exitFailure
 }
 
