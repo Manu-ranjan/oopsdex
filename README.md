@@ -175,6 +175,11 @@ check.
 The [Oopsdex plugin](editors/neovim) explains the error under the cursor or in the selected lines:
 `:Oopsdex` shows the cause and the fix in a small window. It uses the program too.
 
+## In JetBrains IDEs
+
+The [Oopsdex plugin](editors/jetbrains) for IntelliJ IDEA, PhpStorm, PyCharm and the others explains
+an error that you select in the editor, the console or the terminal. It uses the program too.
+
 ## In other editors
 
 `oopsdex lsp` is a language server: it shows possible security problems while you write, in every
