@@ -139,17 +139,17 @@ test("the page share/ hides the secrets of the example", { skip }, async () => {
 });
 
 test("the scripts speak the language of the page", { skip }, async () => {
-  const check = await visit("/es/check/?example", (name, data) => (name !== "/check/report.js" ? data : `${data}
+  const check = await visit("/ku/check/?example", (name, data) => (name !== "/check/report.js" ? data : `${data}
     const look = setInterval(() => {
       if (!hero.classList.contains("done")) return;
       clearInterval(look);
       fetch("/told", { method: "POST", body: JSON.stringify({ say: say.textContent, report: report.lang, link: report.querySelector(".text a").href }) });
     }, 50);`));
-  assert.equal(check.say, "Se encontraron 4 posibles problemas en el ejemplo.");
+  assert.equal(check.say, "Di nimûne de 4 pirsgirêkên gengaz hatin dîtin.");
   assert.equal(check.report, "en"); // it comes from the handbook
   assert.match(new URL(check.link).pathname, /^\/security\//);
 
-  const search = await visit("/es/", (name, data) => (name !== "/page.js" ? data : `${data}
+  const search = await visit("/ku/", (name, data) => (name !== "/page.js" ? data : `${data}
     const ask = async (value) => {
       text.value = value;
       const { words, entries } = await lookUp(value, false);
@@ -158,10 +158,10 @@ test("the scripts speak the language of the page", { skip }, async () => {
     };
     const text = document.getElementById("text");
     fetch("/told", { method: "POST", body: JSON.stringify([await ask("npm error code ERESOLVE"), await ask("Zorblax quux failed: 0x1234 flim")]) });`));
-  assert.equal(search[0].words, "Encontrado:");
+  assert.equal(search[0].words, "Hat dîtin:");
   assert.match(new URL(search[0].first).pathname, /^\/errors\/js\/npm\/eresolve\//);
-  assert.match(search[1].words, /^Oopsdex todavía no conoce este error\..* cuéntanos cómo, para que/);
-  assert.equal(search[1].link, "cuéntanos cómo");
+  assert.match(search[1].words, /^Oopsdex hîn vê çewtiyê nas nake\..* ji me re bibêje çawa, da ku/);
+  assert.equal(search[1].link, "ji me re bibêje çawa");
 });
 
 test("a page that can't load its scripts says it", { skip }, async () => {
@@ -253,12 +253,12 @@ test("the tasks have filters and pages", { skip }, async () => {
   assert.equal(steps.hidden, true, "a filter that no task fits isn't shown");
 });
 
-test("the menu is one line on every computer, and no page is wider than its window", { skip }, async () => {
+test("the menu is one line on a computer and behind a button on a phone, and no page is wider than its window", { skip }, async () => {
   // Each width is a frame, because the window of the test has one size.
   const seen = await visit("/privacy/", (name, data) => (name !== "/privacy/index.html" && name !== "/privacy/" ? data : withoutPolicy(data).replace("</body>", `<script type="module">
     if (self === top) {
       const seen = {};
-      for (const page of ["/", "/check/", "/errors/", "/install/", "/contribute/", "/es/", "/es/install/", "/ar/", "/ar/check/", "/ar/errors/"]) for (const width of [320, 390, 768, 1100, 1239, 1240, 1366, 1920, 2560]) {
+      for (const page of ["/", "/check/", "/errors/", "/install/", "/contribute/", "/ku/", "/ku/install/", "/ckb/", "/ar/", "/ar/check/", "/ar/errors/"]) for (const width of [320, 390, 768, 1100, 1239, 1240, 1366, 1920, 2560]) {
         const frame = document.createElement("iframe");
         frame.style = "width:" + width + "px;height:800px;border:0";
         frame.src = page;
@@ -268,16 +268,25 @@ test("the menu is one line on every computer, and no page is wider than its wind
         const top = (el) => Math.round(el.getBoundingClientRect().top);
         const links = [...inside.querySelectorAll("header nav a")].filter((a) => a.offsetParent);
         const nav = inside.querySelector("header nav");
-        seen[page + " " + width] = { wide: inside.documentElement.scrollWidth > width, lines: new Set(links.map(top)).size,
+        const button = inside.querySelector(".menu");
+        const closed = links.length;
+        if (button.offsetParent) button.click();
+        const opened = [...nav.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().right <= width && a.offsetHeight >= 44 && a.offsetHeight < 62).length;
+        seen[page + " " + width] = { button: button.offsetParent !== null, closed, opened, all: nav.children.length, high: inside.querySelector("header").offsetHeight, wide: inside.documentElement.scrollWidth > width, lines: new Set(links.map(top)).size,
           broken: links.some((a) => a.offsetHeight > 50), beside: top(nav) < inside.querySelector(".brand").getBoundingClientRect().bottom - 5 };
         frame.remove();
       }
       await fetch("/told", { method: "POST", body: JSON.stringify(seen) });
     }
   </script></body>`)));
-  for (const [where, { wide, lines, broken, beside }] of Object.entries(seen)) {
+  for (const [where, { wide, lines, broken, beside, button, closed, opened, all, high }] of Object.entries(seen)) {
     const width = Number(where.split(" ")[1]);
     assert.equal(wide, false, `${where}: the page is wider than its window`);
+    assert.equal(button, width <= 860, `${where}: the button for the menu`);
+    if (button) {
+      assert.deepEqual([closed, opened, high], [0, all, 66], `${where}: the button shows all links, each large enough for a finger`);
+      continue;
+    }
     assert.deepEqual([lines, broken], [1, false], `${where}: the menu has more than one line`);
     if (width >= 1240) assert.equal(beside, true, `${where}: the menu is not next to the name`);
   }
