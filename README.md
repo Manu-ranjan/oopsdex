@@ -54,6 +54,12 @@ versions and checksums are on the
 [Check a download](docs/check-a-download.md) shows how to see that a file really comes from here,
 and how to build exactly the same file from the code.
 
+**Or use it with [Docker](docs/docker.md)**, without installing it:
+
+```sh
+docker run --rm -v "$PWD:/src" ghcr.io/ultradevx/oopsdex check
+```
+
 **Or install it with [Scoop](https://scoop.sh)** on Windows:
 
 ```powershell

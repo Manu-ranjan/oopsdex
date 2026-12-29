@@ -52,6 +52,8 @@ func TestCommand(t *testing.T) {
 			"npm install -g oopsdex@latest"},
 		{"npx", Program{Release: true, System: "linux", Processor: "amd64", Path: "/home/ana/.npm/_npx/1f0c/node_modules/oopsdex-linux-x64/oopsdex"},
 			"npx oopsdex@latest"},
+		{"the Docker image", Program{Release: true, System: "linux", Processor: "arm64", Path: "/oopsdex"},
+			"docker pull ghcr.io/ultradevx/oopsdex"},
 		{"a package of Debian or Ubuntu", Program{Release: true, System: "linux", Processor: "arm64", Path: "/usr/bin/oopsdex", Package: "deb"},
 			`tmp=$(mktemp) && curl -fL -o "$tmp" https://github.com/ultradevx/oopsdex/releases/download/v0.6.0/oopsdex_0.6.0_arm64.deb && sudo dpkg -i "$tmp" && rm "$tmp"`},
 		{"a package of Fedora", Program{Release: true, System: "linux", Processor: "amd64", Path: "/usr/bin/oopsdex", Package: "rpm"},

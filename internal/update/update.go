@@ -84,6 +84,9 @@ func (p Program) Command(newest string) string {
 	case strings.Contains(folders, "/node_modules/"):
 		return "npm install -g oopsdex@latest"
 	}
+	if p.System == "linux" && p.Path == "/oopsdex" { // see Dockerfile
+		return "docker pull ghcr.io/ultradevx/oopsdex"
+	}
 	// These need the version in the name of the file. The package has to change, and not only the
 	// program in it.
 	switch download := "https://github.com/ultradevx/oopsdex/releases/download/" + newest; p.Package {
