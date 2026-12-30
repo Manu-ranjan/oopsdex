@@ -2,117 +2,117 @@
   "name": "हिन्दी",
   "texts": {
     "Oopsdex: paste your error, get the fix":
-      "Oopsdex: çewtiya xwe pêve bike, çareseriyê bibîne",
+      "Oopsdex: अपनी error पेस्ट करें और उसका समाधान पाएं",
     "Paste an error from your app and see what it means and how to fix it. Free and open source.":
-      "Çewtiyekê ji sepana xwe pêve bike û bibîne ku wateya wê çi ye û çawa tê çareserkirin. Belaş û çavkaniya vekirî ye.",
+      "अपने ऐप की error पेस्ट करें और जानें कि उसका मतलब क्या है और उसे कैसे ठीक करें। मुफ़्त और open source.",
     "Skip to the content":
-      "Here naverokê",
+      "मुख्य सामग्री पर जाएं",
     "Oopsdex":
       "Oopsdex",
     "Main":
-      "Menuya sereke",
+      "मुख्य",
     "Check":
-      "Kontrol",
+      "जाँचें",
     "Errors":
-      "Çewtî",
+      "Errors",
     "Security":
-      "Ewlehî",
+      "सुरक्षा",
     "Install":
-      "Sazkirin",
+      "इंस्टॉल करें",
     "Contribute":
-      "Beşdarî",
+      "योगदान दें",
     "News":
-      "Nûçe",
+      "समाचार",
     "Discord":
       "Discord",
     "GitHub":
       "GitHub",
     "Search errors and security, or paste an error":
-      "Li çewtî û ewlehiyê bigere, an çewtiyekê pêve bike",
+      "Errors और सुरक्षा से जुड़ी जानकारी खोजें या कोई error पेस्ट करें",
     "Search":
-      "Bigere",
+      "खोजें",
     "Language":
-      "Ziman",
+      "भाषा",
     "Menu":
-      "Menu",
+      "मेन्यू",
     "Free and <1>open source on GitHub</1>, written by developers like you. <2>Help build it</2>, or <3>talk to us on Discord</3>.":
-      "Belaş e û <1>çavkaniya wê li GitHubê vekirî ye</1>, ji aliyê pêşdebirên wek te ve hatiye nivîsandin. <2>Di çêkirina wê de alîkar be</2>, an <3>li Discordê bi me re biaxive</3>.",
+      "मुफ़्त और <1>GitHub पर open source</1>, जिसे आप जैसे developers ने बनाया है। <2>इसे बनाने में योगदान दें</2> या <3>Discord पर हमसे बात करें</3>।",
     "No cookies, no ads, no tracking. <1>Privacy</1>":
-      "Ne cookie, ne reklam, ne şopandin. <1>Nepenî</1>",
+      "न cookies, न विज्ञापन और न ही tracking। <1>गोपनीयता</1>",
     "1 comment":
-      "1 şîrove",
+      "1 टिप्पणी",
     "{1} comments":
-      "{1} şîrove",
+      "{1} टिप्पणियाँ",
     "Opened on":
-      "Hat vekirin",
+      "खोला गया",
     "by {1}":
-      "ji aliyê {1}",
+      "द्वारा {1}",
     "New":
-      "Nû",
+      "नया",
     "Paste your error":
-      "Çewtiya xwe pêve bike",
+      "अपनी error paste करें",
     "Your error or log":
-      "Çewtî an loga te",
+      "आपकी error या log",
     "SQLSTATE[HY000] [2002] Connection refused":
       "SQLSTATE[HY000] [2002] Connection refused",
     "Stays in your browser. Nothing is sent.":
-      "Di geroka te de dimîne. Tiştek nayê şandin.",
+      "यह आपके browser में ही रहता है। कोई जानकारी भेजी नहीं जाती।",
     "Open a file":
-      "Pelekê veke",
+      "फ़ाइल खोलें",
     "Find the fix":
-      "Çareseriyê bibîne",
+      "समाधान खोजें",
     "A log file":
-      "Peleke logê",
+      "एक log फ़ाइल",
     "The box needs JavaScript. You can also choose your error from <1>the list</1>.":
-      "Ji bo vê qutiyê JavaScript pêwîst e. Tu dikarî çewtiya xwe ji <1>lîsteyê</1> jî hilbijêrî.",
+      "इस बॉक्स के लिए JavaScript ज़रूरी है। आप <1>लिस्ट</1> से भी अपनी error चुन सकते हैं।",
     "Or look at one: <1>npm ERESOLVE</1> <2>CORS policy</2> <3>Permission denied (publickey)</3>":
-      "An li yekê binêre: <1>npm ERESOLVE</1> <2>CORS policy</2> <3>Permission denied (publickey)</3>",
+      "या इनमें से कोई उदाहरण देखें: <1>npm ERESOLVE</1> <2>CORS policy</2> <3>Permission denied (publickey)</3>",
     "<1>Check your whole project for security problems</1> or <2>share a log without its secrets</2>":
-      "<1>Hemû projeya xwe ji bo pirsgirêkên ewlehiyê kontrol bike</1> an <2>logekê bêyî razên wê parve bike</2>",
+      "<1>अपने पूरे project में security समस्याओं की जाँच करें</1> या <2>बिना निजी जानकारी वाला log साझा करें</2>",
     "Use it in your terminal":
-      "Di termînala xwe de bi kar bîne",
+      "इसे अपने terminal में इस्तेमाल करें",
     "Oopsdex is also a small free program. It shows the errors and security problems of your project in one screen, even without internet.":
-      "Oopsdex bernameyeke biçûk a belaş e jî. Çewtî û pirsgirêkên ewlehiyê yên projeya te di yek ekranê de nîşan dide, bêyî înternetê jî.",
+      "Oopsdex एक छोटा और मुफ़्त program भी है। यह आपके project की errors और security समस्याओं को एक ही screen पर दिखाता है, बिना internet के भी।",
     "After the download, <1>install it with one command</1>.":
-      "Piştî daxistinê, <1>bi yek fermanê saz bike</1>.",
+      "Download करने के बाद, <1>इसे एक command से install करें</1>।",
     "Then run this in the folder of your project:":
-      "Paşê vê di peldanka projeya xwe de bixebitîne:",
+      "इसके बाद इसे अपने project के folder में चलाएँ:",
     "Paste an error, or choose from the menu.":
-      "Çewtiyekê pêve bike, an ji menuyê hilbijêre.",
+      "कोई error paste करें या menu से चुनें।",
     "It also works in your AI tool, like Claude Code, Codex, Cursor or VS Code: <1>add it in one step</1>.":
-      "Ew di amûra te ya AI de jî dixebite, wek Claude Code, Codex, Cursor an VS Code: <1>bi yek gavê lê zêde bike</1>.",
+      "यह Claude Code, Codex, Cursor या VS Code जैसे आपके AI tools में भी काम करता है: <1>इसे एक ही step में जोड़ें</1>।",
     "Oopsdex starts in a terminal, with its name and a menu. A database error of Laravel is pasted, and Oopsdex shows the cause and the fix.":
-      "Oopsdex di termînalekê de vedibe, bi navê xwe û menuyekê. Çewtiyeke databasê ya Laravelê tê pêvekirin, û Oopsdex sedem û çareseriyê nîşan dide.",
+      "Oopsdex terminal में अपने नाम और menu के साथ शुरू होता है। Laravel की database error paste करने पर Oopsdex उसका कारण और समाधान दिखाता है।",
     "Know why a command failed":
-      "Bizane çima fermanek bi ser neket",
+      "जानें कि कोई command क्यों fail हुई",
     "Put Oopsdex before a command. It runs as usual, and if it fails, you see the cause and the fix right below the output. If it works, Oopsdex says nothing.":
-      "Oopsdexê li ber fermanekê deyne. Ferman wek her car dixebite, û heke bi ser nekeve, tu rasterast li binê encamê sedem û çareseriyê dibînî. Heke bixebite, Oopsdex tiştekî nabêje.",
+      "किसी command से पहले Oopsdex लगाएँ। Command सामान्य तरीके से चलेगी। अगर वह fail होती है, तो output के ठीक नीचे उसका कारण और समाधान दिख जाएगा। अगर command सही चलती है, तो Oopsdex कुछ नहीं दिखाता।",
     "npm run build fails because the package esbuild isn't installed. Below the output, Oopsdex explains the error, with the cause and the fix.":
-      "npm run build bi ser nakeve, ji ber ku pakêta esbuild ne sazkirî ye. Li binê encamê, Oopsdex çewtiyê rave dike, bi sedem û çareseriyê re.",
+      "npm run build fail होता है क्योंकि esbuild package install नहीं है। Output के नीचे Oopsdex error का कारण और समाधान समझाता है।",
     "See each error while your app runs":
-      "Dema sepana te dixebite her çewtiyê bibîne",
+      "अपने app के चलते समय हर error देखें",
     "Keep Oopsdex open next to your app. When a new error lands in the log, you see its cause and its fix right away. If the same error comes back, it only says so in one line.":
-      "Oopsdexê li kêleka sepana xwe vekirî bihêle. Dema çewtiyeke nû dikeve logê, tu tavilê sedem û çareseriya wê dibînî. Heke heman çewtî vegere, ew tenê di yek rêzê de dibêje.",
+      "अपने app के साथ Oopsdex भी खुला रखें। जब log में कोई नई error आती है, तो उसका कारण और समाधान तुरंत दिख जाता है। अगर वही error दोबारा आती है, तो Oopsdex इसकी जानकारी सिर्फ एक लाइन में देता है।",
     "A Laravel log gets new lines. Oopsdex explains each new error in the terminal below it, and says only in one line when the same error comes back.":
-      "Logeke Laravelê rêzên nû distîne. Oopsdex her çewtiya nû di termînala jêrîn de rave dike, û dema heman çewtî vedigere tenê di yek rêzê de dibêje.",
+      "Laravel log में नई lines जुड़ती रहती हैं। Oopsdex terminal में हर नई error को समझाता है और वही error दोबारा आने पर सिर्फ एक line में बताता है।",
     "Look through all {1} errors":
-      "Li hemû {1} çewtiyan binêre",
+      "सभी {1} errors देखें",
     "All errors":
-      "Hemû çewtî",
+      "सभी errors",
     "There are also <1>{1} security checks</1> that show risky code and how to write it safely.":
-      "Herwiha <1>{1} kontrolên ewlehiyê</1> hene ku koda bi rîsk nîşan didin û çawa bi ewlehî tê nivîsandin.",
+      "यहाँ <1>{1} security checks</1> भी हैं, जो जोखिम भरे code और उसे सुरक्षित तरीके से लिखने का तरीका दिखाते हैं।",
     "Help build Oopsdex":
-      "Di çêkirina Oopsdexê de alîkar be",
+      "Oopsdex बनाने में योगदान दें",
     "{1}, from one Markdown file to a plugin for your editor. These are easy:":
-      "{1}, ji yek pela Markdown heta pêveka edîtora te. Ev hêsan in:",
+      "{1}, एक Markdown फ़ाइल से लेकर आपके editor के plugin तक। ये काम आसान हैं:",
     "See all open tasks":
-      "Hemû karên vekirî bibîne",
+      "सभी खुले tasks देखें",
     "Made by developers like you":
-      "Ji aliyê pêşdebirên wek te ve hatiye çêkirin",
+      "आप जैसे developers द्वारा बनाया गया",
     "You?":
-      "Tu?",
+      "क्या आप?",
     "Did you solve an error today? Add it, and you are here a few minutes after the merge.":
-      "Te îro çewtiyek çareser kir? Lê zêde bike, û tu çend deqe piştî qebûlkirinê li vir î.",
+      "क्या आपने आज कोई error ठीक की? उसे जोड़ें और merge होने के कुछ मिनट बाद आपका नाम यहाँ होगा।",
     "Did Oopsdex help you? A star on <1>GitHub</1> helps other developers find it.":
       "Oopsdex alîkariya te kir? Stêrkek li <1>GitHubê</1> alîkariya pêşdebirên din dike ku wê bibînin.",
     "Copy":
