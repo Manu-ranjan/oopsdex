@@ -1,6 +1,6 @@
 # What is tested
 
-166 of 571 entries have a test on a real app. Of their 2204 steps in total, 280 ran in a test. Each
+167 of 571 entries have a test on a real app. Of their 2204 steps in total, 282 ran in a test. Each
 page shows the commands, the real output and the versions. The other steps come from
 experience or the official docs. `go run ./labs/index` writes this file.
 
@@ -356,7 +356,7 @@ experience or the official docs. `go run ./labs/index` writes this file.
 | Not tested yet | | powershell/null-array | PowerShell can't index into an empty variable |
 | Not tested yet | | powershell/null-valued-expression | PowerShell can't call a method on an empty value |
 | Not tested yet | | python/address-in-use | Another program already uses this port (Python) |
-| Not tested yet | | python/argument-missing | Python call is missing an argument |
+| ✓ [Test](python/argument-missing.md) | 1 and 3 of 3 | python/argument-missing | Python call is missing an argument |
 | ✓ [Test](python/cannot-import-name.md) | 3 of 5 | python/cannot-import-name | This Python module doesn't have the name that you import |
 | Not tested yet | | python/celery/broker | Celery can't connect to its broker |
 | ✓ [Test](python/circular-import.md) | 1 and 2 of 4 | python/circular-import | Two Python files import each other |
@@ -591,6 +591,12 @@ Each one ran with the old version, the new version, and the new version with the
 
 | | Entry | What changes |
 | --- | --- | --- |
+| ✓ [Test](updates/js/tailwind-4/border-color.md) | updates/js/tailwind-4/border-color | Light gray borders are black now |
+| ✓ [Test](updates/js/tailwind-4/css-variables.md) | updates/js/tailwind-4/css-variables | Colors and sizes from a CSS variable are gone |
+| ✓ [Test](updates/js/tailwind-4/dialog-corner.md) | updates/js/tailwind-4/dialog-corner | A dialog opens in the corner, not in the middle |
+| ✓ [Test](updates/js/tailwind-4/focus-ring.md) | updates/js/tailwind-4/focus-ring | The ring around a field is thin and black |
+| ✓ [Test](updates/js/tailwind-4/hover-on-phones.md) | updates/js/tailwind-4/hover-on-phones | Buttons that show up on hover are invisible on phones |
+| ✓ [Test](updates/js/tailwind-4/small-sizes.md) | updates/js/tailwind-4/small-sizes | Small shadows, round corners and blurs are bigger |
 | ✓ [Test](updates/php/laravel-13/cached-models.md) | updates/php/laravel-13/cached-models | A model from the cache is broken on the second request |
 | ✓ [Test](updates/php/laravel-13/domain-routes.md) | updates/php/laravel-13/domain-routes | A route for a subdomain takes the place of another page |
 | ✓ [Test](updates/php/laravel-13/email-subjects.md) | updates/php/laravel-13/email-subjects | Two emails have an English subject again |
