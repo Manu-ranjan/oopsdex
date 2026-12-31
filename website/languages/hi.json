@@ -114,61 +114,61 @@
     "Did you solve an error today? Add it, and you are here a few minutes after the merge.":
       "क्या आपने आज कोई error ठीक की? उसे जोड़ें और merge होने के कुछ मिनट बाद आपका नाम यहाँ होगा।",
     "Did Oopsdex help you? A star on <1>GitHub</1> helps other developers find it.":
-      "Oopsdex alîkariya te kir? Stêrkek li <1>GitHubê</1> alîkariya pêşdebirên din dike ku wê bibînin.",
+      "क्या Oopsdex ने आपकी मदद की? <1>GitHub</1> पर एक star दूसरे developers को इसे खोजने में मदद करता है।",
     "Copy":
-      "Kopî bike",
+      "कॉपी करें",
     "Copied":
-      "Hat kopîkirin",
+      "कॉपी हो गया",
     "Not allowed":
-      "Destûr tune",
+      "अनुमति नहीं है",
     "Download for":
-      "Daxîne ji bo",
+      "इसके लिए डाउनलोड करें",
     "The errors couldn't be loaded. Check your connection and try again.":
-      "Çewtî nehatin barkirin. Girêdana xwe kontrol bike û dîsa biceribîne.",
+      "Errors लोड नहीं हो सकीं। अपना internet connection जाँचें और दोबारा कोशिश करें।",
     "Found it:":
-      "Hat dîtin:",
+      "मिल गया:",
     "Found {1} errors. Start with the first one:":
-      "{1} çewtî hatin dîtin. Bi ya yekem dest pê bike:",
+      "{1} errors मिलीं। पहली error से शुरू करें:",
     "This looks similar:":
-      "Ev dişibe wê:",
+      "यह इससे मिलती-जुलती लगती है:",
     "These look similar:":
-      "Ev dişibin wê:",
+      "ये इससे मिलती-जुलती लगती हैं:",
     "Oopsdex doesn't know this error yet. Did you paste the whole message? If you solve it, please <1>tell us how</1>, so the next person finds it here.":
-      "Oopsdex hîn vê çewtiyê nas nake. Te hemû peyam pêve kir? Heke tu wê çareser bikî, ji kerema xwe <1>ji me re bibêje çawa</1>, da ku kesê din wê li vir bibîne.",
+      "Oopsdex अभी इस error को नहीं पहचानता। क्या आपने पूरा message paste किया है? अगर आप इसे ठीक कर लेते हैं, तो कृपया <1>हमें बताएँ कि कैसे</1>, ताकि दूसरे लोगों को भी इसका समाधान यहाँ मिल सके।",
     "{1} found":
-      "Hatin dîtin: {1}",
+      "{1} मिलीं",
     "Nothing found. Try one word less, or <1>paste the whole error</1>.":
-      "Tiştek nehat dîtin. Bi peyvek kêmtir biceribîne, an <1>hemû çewtiyê pêve bike</1>.",
+      "कुछ नहीं मिला। एक शब्द कम करके कोशिश करें या <1>पूरी error paste करें</1>।",
     "You can also <1>tell us about it</1>.":
-      "Tu dikarî <1>ji me re jî bibêjî</1>.",
+      "आप <1>इसके बारे में हमें बता</1> भी सकते हैं।",
     "No exact match, but this looks similar:":
-      "Ne tam heman e, lê ev dişibe wê:",
+      "बिल्कुल समान परिणाम नहीं मिला, लेकिन यह इससे मिलता-जुलता है:",
     "No exact match, but these look similar:":
-      "Ne tam heman e, lê ev dişibin wê:",
+      "बिल्कुल समान परिणाम नहीं मिला, लेकिन ये इससे मिलते-जुलते हैं:",
     "{1} couldn't be read. You can also paste the error into the box.":
-      "{1} nehat xwendin. Tu dikarî çewtiyê di qutiyê de jî pêve bikî.",
+      "{1} को पढ़ा नहीं जा सका। आप error को बॉक्स में paste भी कर सकते हैं।",
     "{1} is empty, or it is a folder. Open a log file.":
-      "{1} vala ye, an peldank e. Peleke logê veke.",
+      "{1} खाली है या एक folder है। कोई log फ़ाइल खोलें।",
     "{1} doesn't look like text. Open a log file, or paste the error into the box.":
-      "{1} naşibe nivîsê. Peleke logê veke, an çewtiyê di qutiyê de pêve bike.",
+      "{1} text फ़ाइल नहीं लगती। कोई log फ़ाइल खोलें या error को बॉक्स में paste करें।",
     "Only the last {1} MB of this file were read.":
-      "Tenê {1} MB yên dawî yên vê pelê hatin xwendin.",
+      "इस फ़ाइल के केवल आखिरी {1} MB पढ़े गए।",
     "Found it in {1}:":
-      "Di {1} de hat dîtin:",
+      "{1} में मिला:",
     "Found {1} errors in {2}. Start with the first one:":
-      "{1} çewtî di {2} de hatin dîtin. Bi ya yekem dest pê bike:",
+      "{2} में {1} errors मिलीं। पहली error से शुरू करें:",
     "Found no known error in {1}, but this looks similar:":
-      "Di {1} de çewtiyeke naskirî nehat dîtin, lê ev dişibe wê:",
+      "{1} में कोई जानी-पहचानी error नहीं मिली, लेकिन यह इससे मिलती-जुलती लगती है:",
     "Found no known error in {1}, but these look similar:":
-      "Di {1} de çewtiyeke naskirî nehat dîtin, lê ev dişibin wê:",
+      "{1} में कोई जानी-पहचानी error नहीं मिली, लेकिन ये इससे मिलती-जुलती लगती हैं:",
     "Found no known error in {1}. If it has one and you solve it, please <1>tell us how</1>, so the next person finds it here.":
-      "Di {1} de çewtiyeke naskirî nehat dîtin. Heke çewtiyek tê de hebe û tu wê çareser bikî, ji kerema xwe <1>ji me re bibêje çawa</1>, da ku kesê din wê li vir bibîne.",
+      "{1} में कोई जानी-पहचानी error नहीं मिली। अगर इसमें कोई error है और आप उसे ठीक कर लेते हैं, तो कृपया <1>हमें बताएँ कि कैसे</1>, ताकि दूसरे लोगों को भी इसका समाधान यहाँ मिल सके।",
     "Back":
-      "Paş",
+      "वापस",
     "Page {1}":
-      "Rûpel {1}",
+      "पेज {1}",
     "Next":
-      "Pêş",
+      "अगला",
     "{1} fits these filters":
       "{1} li van parzûnan tê",
     "{1} fit these filters":
