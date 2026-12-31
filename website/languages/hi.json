@@ -378,196 +378,196 @@
     "More tasks": 
       "और tasks",
     "The open tasks are <1>on GitHub</1>.":
-      "Karên vekirî <1>li GitHubê</1> ne.",
+      "खुले हुए tasks <1>GitHub पर</1> उपलब्ध हैं।",
     "Do you know an error that isn't here yet? <1>Add it to the handbook</1>. Questions? Ask on the task, or <2>on our Discord</2>.":
-      "Tu çewtiyekê dizanî ku hîn ne li vir e? <1>Wê li rêberê zêde bike</1>. Pirsên te hene? Li ser karî bipirse, an <2>li Discorda me</2>.",
-    "Share a log without its secrets":
-      "Logekê bêyî razên wê parve bike",
+      "क्या आपको ऐसी कोई error पता है जो अभी यहाँ मौजूद नहीं है? <1>उसे handbook में जोड़ें</1>। कोई सवाल है? उस task पर पूछें या <2>हमारे Discord पर</2> पूछें।",
+    "Share a log without its secrets": 
+      "बिना निजी जानकारी वाला log साझा करें",
     "Paste a log and hide its passwords, keys, tokens, email addresses and public IP addresses before you share it. It stays in your browser.":
-      "Logekê pêve bike û şîfre, kilît, token, navnîşanên e-nameyê û navnîşanên IP yên giştî veşêre berî ku tu wê parve bikî. Ew di geroka te de dimîne.",
+      "कोई log paste करें और उसे साझा करने से पहले उसमें मौजूद passwords, keys, tokens, email addresses और public IP addresses छिपाएँ। यह आपके browser में ही रहता है।",
     "Paste a log, and Oopsdex hides its passwords, keys, tokens, email addresses and public IP addresses. The errors stay, so others can still help you.":
-      "Logekê pêve bike, û Oopsdex şîfre, kilît, token, navnîşanên e-nameyê û navnîşanên IP yên giştî vedişêre. Çewtî dimînin, loma yên din hîn dikarin alîkariya te bikin.",
-    "Your log":
-      "Loga te",
+      "कोई log paste करें और Oopsdex उसमें मौजूद passwords, keys, tokens, email addresses और public IP addresses छिपा देगा। Errors सुरक्षित रहती हैं, ताकि दूसरे लोग आपकी मदद कर सकें।",
+    "Your log": 
+      "आपका log",
     "DATABASE_URL=postgresql://shop:Winter24@10.0.0.5/shop":
       "DATABASE_URL=postgresql://shop:Winter24@10.0.0.5/shop",
-    "Hide secrets":
-      "Razan veşêre",
+    "Hide secrets": 
+      "निजी जानकारी छिपाएँ",
     "This page needs JavaScript. You can also <1>install Oopsdex</1> and run <code>oopsdex redact app.log</code>.":
-      "Ji bo vê rûpelê JavaScript pêwîst e. Tu dikarî <1>Oopsdexê saz jî bikî</1> û <code>oopsdex redact app.log</code> bixebitînî.",
+      "इस page के लिए JavaScript ज़रूरी है। आप <1>Oopsdex install</1> करके <code>oopsdex redact app.log</code> भी चला सकते हैं।",
     "No log here? <1>Try an example</1>":
-      "Li vir log tune? <1>Nimûneyekê biceribîne</1>",
-    "Download safe.log":
-      "safe.log daxîne",
-    "What it hides":
-      "Çi vedişêre",
+      "यहाँ कोई log नहीं है? <1>एक उदाहरण आज़माएँ</1>",
+    "Download safe.log": 
+      "safe.log डाउनलोड करें",
+    "What it hides": 
+      "यह क्या छिपाता है",
     "Passwords, keys and tokens, by their name, like <code>password=</code> or <code>Authorization</code>, or by their shape, like <code>sk_live_</code> or <code>AKIA</code>":
-      "Şîfre, kilît û token, bi navê wan, wek <code>password=</code> an <code>Authorization</code>, an bi şiklê wan, wek <code>sk_live_</code> an <code>AKIA</code>",
+      "Passwords, keys और tokens को उनके नाम से, जैसे <code>password=</code> या <code>Authorization</code>, या उनके format से, जैसे <code>sk_live_</code> या <code>AKIA</code>, पहचानकर छिपाता है।",
     "Private keys, and long random parts of addresses, like a link to reset a password":
-      "Kilîtên taybet, û beşên dirêj ên rasthatî yên navnîşanan, wek girêdana ji bo guhertina şîfreyê",
+      "Private keys और addresses के लंबे random हिस्से, जैसे password reset करने वाला link।",
     "Email addresses and public IP addresses. The same one gets the same name everywhere, like <code>[email-1]</code>, so you still see that the same visitor came back.":
-      "Navnîşanên e-nameyê û navnîşanên IP yên giştî. Heman navnîşan li her derê heman navî distîne, wek <code>[email-1]</code>, loma tu hîn jî dibînî ku heman mêvan vegeriyaye.",
+      "Email addresses और public IP addresses। एक ही address को हर जगह एक ही नाम दिया जाता है, जैसे <code>[email-1]</code>, ताकि आप पहचान सकें कि वही visitor दोबारा आया है।",
     "User names in paths, like <code>/home/ana</code> or <code>C:\\Users\\Ana</code>":
-      "Navên bikarhêneran di riyan de, wek <code>/home/ana</code> an <code>C:\\Users\\Ana</code>",
-    "What it keeps":
-      "Çi dihêle",
+      "Paths में मौजूद usernames, जैसे <code>/home/ana</code> या <code>C:\\Users\\Ana</code>।",
+    "What it keeps": 
+      "यह क्या सुरक्षित रखता है",
     "Every error message, and private and local addresses like <code>127.0.0.1</code> or <code>10.0.0.5</code>. They aren't personal, and they are often the clue. Read the result before you share it: Oopsdex can miss secrets that it doesn't know.":
-      "Her peyama çewtiyê, û navnîşanên taybet û herêmî wek <code>127.0.0.1</code> an <code>10.0.0.5</code>. Ew ne kesane ne, û pir caran ew serê şopê ne. Berî parvekirinê encamê bixwîne: dibe ku Oopsdex razên ku nas nake nebîne.",
+      "हर error message और private तथा local addresses, जैसे <code>127.0.0.1</code> या <code>10.0.0.5</code>। ये व्यक्तिगत जानकारी नहीं हैं और अक्सर समस्या का पता लगाने में मदद करते हैं। Log साझा करने से पहले परिणाम ज़रूर पढ़ें, क्योंकि Oopsdex ऐसी निजी जानकारी पहचानने में चूक सकता है जिसके बारे में उसे पता नहीं है।",
     "It's the same as the program, in your terminal:":
-      "Heman tişt e wek bernameyê, di termînala te de:",
+      "यह आपके terminal में program की तरह ही काम करता है:",
     "It stopped. Load this page again, or try another browser.":
-      "Sekinî. Vê rûpelê dîsa bar bike, an gerokeke din biceribîne.",
+      "यह रुक गया। इस page को दोबारा load करें या कोई दूसरा browser आज़माएँ।",
     "This file is too big for the browser. Use the program: oopsdex redact app.log":
-      "Ev pel ji bo gerokê pir mezin e. Bernameyê bi kar bîne: oopsdex redact app.log",
+      "यह file browser के लिए बहुत बड़ी है। इस program का इस्तेमाल करें: oopsdex redact app.log",
     "Paste a log first, or open a file.":
-      "Pêşî logekê pêve bike, an pelekê veke.",
-    "Hiding the secrets…":
-      "Raz tên veşartin…",
-    "It stopped. Try again.":
-      "Sekinî. Dîsa biceribîne.",
+      "पहले कोई log paste करें या एक file खोलें।",
+    "Hiding the secrets…": 
+      "निजी जानकारी छिपाई जा रही है…",
+    "It stopped. Try again.": 
+      "यह रुक गया। दोबारा कोशिश करें।",
     "This shows the first {1} of {2} lines. Copy and Download have all of them.":
-      "Ev {1} rêzên pêşîn ji {2} rêzan nîşan dide. Di kopî û daxistinê de hemû hene.",
-    "Download {1}":
-      "{1} daxîne",
+      "यह कुल {2} lines में से पहली {1} lines दिखाता है। Copy और Download में सभी lines मौजूद हैं।",
+    "Download {1}": 
+      "{1} डाउनलोड करें",
     "The error in this log, and how to fix it":
-      "Çewtiya di vê logê de, û çawa tê çareserkirin",
+      "इस log में मौजूद error और उसे ठीक करने का तरीका",
     "{1} errors in this log, and how to fix them":
-      "{1} çewtî di vê logê de, û çawa tên çareserkirin",
-    "Copy didn't work":
-      "Kopîkirin bi ser neket",
+      "इस log में मौजूद {1} errors और उन्हें ठीक करने का तरीका",
+    "Copy didn't work": 
+      "Copy नहीं हो पाया",
     "Check your project for security problems":
-      "Projeya xwe ji bo pirsgirêkên ewlehiyê kontrol bike",
+      "अपने project में security समस्याओं की जाँच करें",
     "Open a folder, a ZIP or a lock file and see passwords, risky code and packages with known problems. Your code stays on your device.":
-      "Peldankekê, ZIPekê an peleke lock veke û şîfre, koda bi rîsk û pakêtên bi pirsgirêkên naskirî bibîne. Koda te li ser cîhaza te dimîne.",
-    "Check your project":
-      "Projeya xwe kontrol bike",
+      "कोई folder, ZIP या lock file खोलें और passwords, जोखिम भरे code तथा जानी-पहचानी समस्याओं वाले packages खोजें। आपका code आपके device पर ही रहता है।",
+    "Check your project": 
+      "अपने project की जाँच करें",
     "Finds passwords in your code, risky lines, and packages with known security problems.":
-      "Şîfreyên di koda te de, rêzên bi rîsk, û pakêtên bi pirsgirêkên ewlehiyê yên naskirî dibîne.",
+      "आपके code में passwords, जोखिम भरी lines और जानी-पहचानी security समस्याओं वाले packages खोजता है।",
     "Your code stays on this device.":
-      "Koda te li ser vê cîhazê dimîne.",
+      "आपका code इसी device पर रहता है।",
     "Open a folder":
-      "Peldankekê veke",
+      "एक folder खोलें",
     "Open a ZIP or a file":
-      "ZIPekê an pelekê veke",
+      "कोई ZIP या फ़ाइल खोलें",
     "The folder of a project":
-      "Peldanka projeyekê",
+      "किसी project का folder",
     "A ZIP file, or files of a project":
-      "Peleke ZIP, an pelên projeyekê",
+      "एक ZIP फ़ाइल या project की files",
     "This page needs JavaScript. You can also <1>install Oopsdex</1> and run <code>oopsdex check</code>.":
-      "Ji bo vê rûpelê JavaScript pêwîst e. Tu dikarî <1>Oopsdexê saz jî bikî</1> û <code>oopsdex check</code> bixebitînî.",
+      "इस page के लिए JavaScript ज़रूरी है। आप <1>Oopsdex install</1> करके <code>oopsdex check</code> भी चला सकते हैं।",
     "No project here? <1>Look at an example</1>":
-      "Li vir proje tune? <1>Li nimûneyekê binêre</1>",
+      "यहाँ कोई project नहीं है? <1>एक उदाहरण देखें</1>",
     "Risk":
-      "Rîsk",
+      "जोखिम",
     "Fix":
-      "Çareserî",
+      "समाधान",
     "More about this":
-      "Bêtir li ser vê",
+      "इसके बारे में और जानें",
     "How do I know that my code stays here?":
-      "Ez çawa dizanim ku koda min li vir dimîne?",
+      "मुझे कैसे पता चलेगा कि मेरा code यहीं रहता है?",
     "The check runs in your browser. This page has a rule that blocks requests to other websites, except to two public lists of security problems: OSV.dev and Packagist. They are only asked when you press the button for it.":
-      "Kontrol di geroka te de dixebite. Qaîdeyeke vê rûpelê heye ku daxwazên ji malperên din re asteng dike, ji bilî du lîsteyên giştî yên pirsgirêkên ewlehiyê: OSV.dev û Packagist. Tenê dema tu bişkoka wê bitikînî ji wan tê pirsîn.",
+      "यह जाँच आपके browser में होती है। इस page में एक नियम है जो दूसरी websites पर requests भेजने से रोकता है। केवल security समस्याओं की दो public lists, OSV.dev और Packagist, इसके अपवाद हैं। उनसे केवल तभी जानकारी माँगी जाती है जब आप इसके लिए button दबाते हैं।",
     "Try it: turn off your internet when the page says that it is ready. The check still works.":
-      "Biceribîne: dema rûpel dibêje ku amade ye, înterneta xwe bigire. Kontrol hîn jî dixebite.",
+      "इसे आज़माएँ: जब page बताए कि वह तैयार है, तब अपना internet बंद कर दें। जाँच फिर भी काम करेगी।",
     "What does it look for?":
-      "Ew li çi digere?",
+      "यह क्या खोजता है?",
     "The same as the program: all <1>{1} security checks</1> of the handbook, for <bdi>{2}</bdi>, and passwords in the code. Known keys, like those of AWS and Stripe, are found in every text file. Packages come from <bdi>{3}</bdi>.":
-      "Heman tişt wek bernameyê: hemû <1>{1} kontrolên ewlehiyê</1> yên rêberê, ji bo <bdi>{2}</bdi>, û şîfreyên di kodê de. Kilîtên naskirî, wek yên AWS û Stripe, di her pela nivîsê de tên dîtin. Pakêt ji van tên: <bdi>{3}</bdi>.",
+      "यह program की तरह ही काम करता है: handbook के सभी <1>{1} security checks</1>, <bdi>{2}</bdi> के लिए जाँच और code में मौजूद passwords। AWS और Stripe जैसी services की जानी-पहचानी keys सभी text files में खोजी जाती हैं। Packages <bdi>{3}</bdi> से लिए जाते हैं।",
     "Open the main folder of your project, because this page can't see what is in the folders above it.":
-      "Peldanka sereke ya projeya xwe veke, ji ber ku ev rûpel nikare bibîne çi di peldankên li jora wê de heye.",
+      "अपने project का main folder खोलें, क्योंकि यह page उसके ऊपर मौजूद folders की जानकारी नहीं देख सकता।",
     "Is a project on GitHub? Add <code>/archive/HEAD.zip</code> to its address to download it.":
-      "Proje li GitHubê ye? <code>/archive/HEAD.zip</code> li navnîşana wê zêde bike da ku wê daxînî.",
+      "क्या कोई project GitHub पर है? उसे डाउनलोड करने के लिए उसके address के अंत में <code>/archive/HEAD.zip</code> जोड़ें।",
     "Oopsdex reads single lines, so it can report good code and miss real problems. Nothing found doesn't mean that a project is secure.":
-      "Oopsdex rêz bi rêz dixwîne, loma dibe ku koda baş wek pirsgirêk nîşan bide û pirsgirêkên rastîn nebîne. Ku tiştek nehat dîtin nayê wê wateyê ku proje ewle ye.",
+      "Oopsdex एक-एक line पढ़ता है, इसलिए यह सही code को भी समस्या बता सकता है और असली समस्याओं को पहचानने में चूक सकता है। कुछ न मिलना यह साबित नहीं करता कि project सुरक्षित है।",
     "Can it do this after every change?":
-      "Ew dikare vê piştî her guhertinê bike?",
+      "क्या यह हर बदलाव के बाद ऐसा कर सकता है?",
     "Yes. <1>Install Oopsdex</1>, a small free program with the same checks, and run these in your project, or in your CI:":
-      "Erê. <1>Oopsdexê saz bike</1>, bernameyeke biçûk a belaş bi heman kontrolan, û van di projeya xwe an di CIya xwe de bixebitîne:",
+      "हाँ। <1>Oopsdex install करें</1>। यह उन्हीं checks वाला एक छोटा और मुफ़्त program है। फिर इन commands को अपने project या CI में चलाएँ:",
     "Oopsdex checks a small project and finds an SQL injection in src/orders.js, with the risk and the fix.":
-      "Oopsdex projeyeke biçûk kontrol dike û SQL injectionekê di src/orders.js de dibîne, bi rîsk û çareseriyê re.",
+      "Oopsdex एक छोटे project की जाँच करता है और src/orders.js में SQL injection खोजता है, साथ ही उसका जोखिम और समाधान भी दिखाता है।",
     "The check stopped. Load this page again, or try another browser.":
-      "Kontrol sekinî. Vê rûpelê dîsa bar bike, an gerokeke din biceribîne.",
+      "जाँच रुक गई। इस page को दोबारा load करें या कोई दूसरा browser आज़माएँ।",
     "Ready. Your code stays on this device.":
-      "Amade ye. Koda te li ser vê cîhazê dimîne.",
+      "तैयार है। आपका code इसी device पर रहता है।",
     "Reading {1} …":
-      "{1} tê xwendin…",
+      "{1} पढ़ा जा रहा है…",
     "the project":
-      "proje",
+      "project",
     "1 file":
-      "1 pel",
+      "1 फ़ाइल",
     "{1} files":
-      "{1} pel",
+      "{1} फ़ाइलें",
     "This page is old. Load it again.":
-      "Ev rûpel kevn e. Wê dîsa bar bike.",
+      "यह page पुराना हो गया है। इसे दोबारा load करें।",
     "Found 1 possible problem in {1}.":
-      "Di {1} de 1 pirsgirêka gengaz hat dîtin.",
+      "{1} में 1 संभावित समस्या मिली।",
     "Found {2} possible problems in {1}.":
-      "Di {1} de {2} pirsgirêkên gengaz hatin dîtin.",
+      "{1} में {2} संभावित समस्याएँ मिलीं।",
     "Found no known problems in the code of {1}. That doesn't mean it is secure.":
-      "Di koda {1} de pirsgirêkeke naskirî nehat dîtin. Ev nayê wê wateyê ku ew ewle ye.",
+      "{1} के code में कोई जानी-पहचानी समस्या नहीं मिली। इसका मतलब यह नहीं है कि वह पूरी तरह सुरक्षित है।",
     "Found 1 package. See below.":
-      "1 pakêt hat dîtin. Li jêr binêre.",
-    "Found {1} packages. See below.":
-      "{1} pakêt hatin dîtin. Li jêr binêre.",
+      "1 package मिला। नीचे देखें।",
+        "Found {1} packages. See below.":
+        "{1} packages मिले। नीचे देखें।",
     "Found no package to look up in {1}.":
-      "Di {1} de tu pakêt ji bo lêgerînê nehat dîtin.",
+        "{1} में जाँचने के लिए कोई package नहीं मिला।",
     "Found no code and no list of packages in {1} that Oopsdex knows. Open the main folder of a project, a ZIP of it, or a file like package-lock.json.":
-      "Di {1} de ne kod û ne lîsteyeke pakêtan hat dîtin ku Oopsdex nas dike. Peldanka sereke ya projeyekê, ZIPa wê, an peleke wek package-lock.json veke.",
+        "{1} में ऐसा कोई code या packages की list नहीं मिली जिसे Oopsdex पहचानता हो। किसी project का main folder, उसकी ZIP फ़ाइल या package-lock.json जैसी फ़ाइल खोलें।",
     "Read 1 code file.":
-      "1 pela kodê hat xwendin.",
+        "1 code फ़ाइल पढ़ी गई।",
     "Read {1} code files.":
-      "{1} pelên kodê hatin xwendin.",
+        "{1} code फ़ाइलें पढ़ी गईं।",
     "Read 1 other file.":
-      "1 pela din hat xwendin.",
+        "1 अन्य फ़ाइल पढ़ी गई।",
     "Read {1} other files.":
-      "{1} pelên din hatin xwendin.",
+        "{1} अन्य फ़ाइलें पढ़ी गईं।",
     "Tests and installed packages are left out.":
-      "Test û pakêtên sazkirî ne tê de ne.",
+        "Tests और install किए गए packages को शामिल नहीं किया गया है।",
     "Check again":
-      "Dîsa kontrol bike",
+        "दोबारा जाँचें",
     "Open one ZIP at a time, without other files.":
-      "Her carê yek ZIP veke, bêyî pelên din.",
+        "एक बार में केवल एक ZIP खोलें, दूसरी files के बिना।",
     "Your browser may call it “upload”, but your files stay on this device. Safari hides files like .env from this page. To check them too, open a ZIP.":
-      "Dibe ku geroka te jê re bibêje “upload”, lê pelên te li ser vê cîhazê dimînin. Safari pelên wek .env ji vê rûpelê vedişêre. Ji bo kontrolkirina wan jî, ZIPekê veke.",
+        "आपका browser इसे “upload” कह सकता है, लेकिन आपकी files इसी device पर रहती हैं। Safari इस page से .env जैसी files छिपाता है। उन्हें भी जाँचने के लिए ZIP खोलें।",
     "the example":
-      "nimûne",
+        "उदाहरण",
     "Open one folder at a time, without other files.":
-      "Her carê yek peldank veke, bêyî pelên din.",
+        "एक बार में केवल एक folder खोलें, दूसरी files के बिना।",
     "Security check":
-      "Kontrola ewlehiyê",
+        "Security जाँच",
     "Go":
-      "Go",
+        "Go",
     "No Go needed":
-      "Go ne pêwîst e",
+        "Go की ज़रूरत नहीं है",
     "Test apps":
-      "Sepanên ceribandinê",
+        "Test apps",
     "Tools":
-      "Amûr",
+        "Tools",
     "Website":
-      "Malper",
+        "वेबसाइट",
     "{1} January":
-      "{1} Rêbendan",
+        "{1} जनवरी",
     "{1} February":
-      "{1} Reşemî",
+        "{1} फ़रवरी",
     "{1} March":
-      "{1} Adar",
+        "{1} मार्च",
     "{1} April":
-      "{1} Avrêl",
+        "{1} अप्रैल",
     "{1} May":
-      "{1} Gulan",
+        "{1} मई",
     "{1} June":
-      "{1} Pûşper",
+        "{1} जून",
     "{1} July":
-      "{1} Tîrmeh",
+        "{1} जुलाई",
     "{1} August":
-      "{1} Gelawêj",
+        "{1} अगस्त",
     "{1} September":
-      "{1} Rezber",
+        "{1} सितंबर",
     "{1} October":
-      "{1} Kewçêr",
+        "{1} अक्टूबर",
     "{1} November":
-      "{1} Sermawez",
+        "{1} नवंबर",
     "{1} December":
-      "{1} Berfanbar"
+        "{1} दिसंबर"
   }
 }
