@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"regexp/syntax"
 	"slices"
+	"strings"
 )
 
 // Pattern is a regular expression plus pieces of plain text. Every match must
@@ -57,6 +58,9 @@ func newPatterns(exprs []string, minLiteral int) (Patterns, error) {
 		if err != nil {
 			return nil, fmt.Errorf("match '%s' is not a valid regular expression: %w", expr, err)
 		}
+		if hasCaseInsensitiveFlag(expr) {
+			return nil, fmt.Errorf("match '%s' uses (?i) for case-insensitive matching, which is not allowed; write the exact case instead", expr)
+		}
 		p := Pattern{re: re, literals: Literals(expr, minLiteral)}
 		if p.literals == nil {
 			return nil, fmt.Errorf("match '%s' is too general: include at least %d characters in a row of the "+
@@ -65,6 +69,33 @@ func newPatterns(exprs []string, minLiteral int) (Patterns, error) {
 		ps = append(ps, p)
 	}
 	return ps, nil
+}
+
+// hasCaseInsensitiveFlag looks for (?i), but not for the text \(?i) or a sign in [ ].
+func hasCaseInsensitiveFlag(expr string) bool {
+	escaped, inClass := false, false
+	for i := 0; i < len(expr); i++ {
+		if escaped {
+			escaped = false
+			continue
+		}
+		if expr[i] == '\\' {
+			escaped = true
+			continue
+		}
+		if expr[i] == '[' {
+			inClass = true
+			continue
+		}
+		if expr[i] == ']' {
+			inClass = false
+			continue
+		}
+		if !inClass && strings.HasPrefix(expr[i:], "(?i)") {
+			return true
+		}
+	}
+	return false
 }
 
 // Literals returns pieces of plain text. Every match of the regular expression has at least one
