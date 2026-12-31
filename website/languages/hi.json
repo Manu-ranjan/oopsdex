@@ -170,213 +170,213 @@
     "Next":
       "अगला",
     "{1} fits these filters":
-      "{1} li van parzûnan tê",
+      "{1} इन filters से मेल खाता है",
     "{1} fit these filters":
-      "{1} li van parzûnan tên",
+      "{1} इन filters से मेल खाते हैं",
     ", {1} to {2} here":
-      ", li vir {1} heta {2}",
-    "Most computers":
-      "Piraniya komputeran",
-    "Apple chip (M1 or newer)":
-      "Çîpa Apple (M1 an nûtir)",
+      ", यहाँ {1} से {2} तक",
+    "Most computers": 
+      "ज़्यादातर computers",
+    "Apple chip (M1 or newer)": 
+      "Apple chip (M1 या उससे नया)",
     "{1} errors, explained in simple words: the cause and the fix.":
-      "{1} çewtî, bi peyvên hêsan hatine ravekirin: sedem û çareserî.",
-    "Check your project with all of them":
-      "Projeya xwe bi hemûyan kontrol bike",
-    "Search in all languages":
-      "Di hemû zimanan de bigere",
-    "Search, like: {1}":
-      "Bigere, wek: {1}",
+      "{1} errors को आसान शब्दों में समझाया गया है: उनका कारण और समाधान।",
+    "Check your project with all of them": 
+      "इन सभी की मदद से अपना project जाँचें",
+    "Search in all languages": 
+      "सभी भाषाओं में खोजें",
+    "Search, like: {1}": 
+      "इस तरह खोजें: {1}",
     "What do you work with?":
-      "Tu bi çi kar dikî?",
+      "आप किन technologies के साथ काम करते हैं?",
     "All languages":
-      "Hemû ziman",
-    "All <bdi>{1}</bdi> <b>{2}</b>":
-      "Hemû <bdi>{1}</bdi> <b>{2}</b>",
-    "All security checks":
-      "Hemû kontrolên ewlehiyê",
+      "सभी भाषाएँ",
+    "All <bdi>{1}</bdi> <b>{2}</b>": 
+      "सभी <bdi>{1}</bdi> <b>{2}</b>",
+    "All security checks": 
+      "सभी security checks",
     "{1} security problems in code: the risk, and how to write it safely.":
-      "{1} pirsgirêkên ewlehiyê di kodê de: rîsk, û çawa bi ewlehî tê nivîsandin.",
-    "Install Oopsdex":
-      "Oopsdexê saz bike",
+      "Code में {1} security समस्याएँ: उनके जोखिम और सुरक्षित code लिखने का तरीका।",
+    "Install Oopsdex": 
+      "Oopsdex इंस्टॉल करें",
     "Download Oopsdex for Windows, macOS or Linux, or install it with one command. Free and open source.":
-      "Oopsdexê ji bo Windows, macOS an Linux daxîne, an bi yek fermanê saz bike. Belaş û çavkaniya vekirî ye.",
-    "Free, for Windows, macOS and Linux.":
-      "Belaş, ji bo Windows, macOS û Linux.",
-    "The newest version is {1}.":
-      "Guhertoya herî nû {1} e.",
-    "Your computer":
-      "Komputera te",
-    "Download and install":
-      "Daxistin û sazkirin",
+      "Windows, macOS या Linux के लिए Oopsdex डाउनलोड करें या एक command से इंस्टॉल करें। यह मुफ़्त और open source है।",
+    "Free, for Windows, macOS and Linux.": 
+      "Windows, macOS और Linux के लिए मुफ़्त।",
+    "The newest version is {1}.": 
+      "इसका नवीनतम version {1} है।",
+    "Your computer": 
+      "आपका computer",
+    "Download and install": 
+      "डाउनलोड और इंस्टॉल करें",
     "Download for {1}<small>{2}</small>":
-      "Daxîne ji bo {1}<small>{2}</small>",
+      "{1}<small>{2}</small> के लिए डाउनलोड करें",
     "Then paste this into {1}, so your computer finds Oopsdex from every folder. A double click isn't enough.":
-      "Paşê vê di {1} de pêve bike, da ku komputera te Oopsdexê ji her peldankê bibîne. Du caran tikandin têrê nake.",
-    "Or both with one command":
-      "An herdu bi yek fermanê",
+      "इसके बाद इसे {1} में paste करें, ताकि आपका computer हर folder से Oopsdex को ढूँढ सके। सिर्फ double-click करना काफ़ी नहीं है।",
+    "Or both with one command": 
+      "या दोनों काम एक ही command से करें",
     "Paste it into {1}. It downloads and installs Oopsdex.":
-      "Di {1} de pêve bike. Ew Oopsdexê dadixe û saz dike.",
-    "Try it":
-      "Biceribîne",
+      "इसे {1} में paste करें। यह Oopsdex को डाउनलोड और इंस्टॉल कर देगा।",
+    "Try it": 
+      "इसे आज़माएँ",
     "Open a new terminal in the folder of your project, and paste an error or choose from the menu:":
-      "Termînaleke nû di peldanka projeya xwe de veke, û çewtiyekê pêve bike an ji menuyê hilbijêre:",
+      "अपने project के folder में एक नया terminal खोलें और कोई error paste करें या menu से चुनें:",
     "See the errors and security problems of your project in one screen:":
-      "Çewtî û pirsgirêkên ewlehiyê yên projeya xwe di yek ekranê de bibîne:",
+      "अपने project की errors और security समस्याएँ एक ही स्क्रीन पर देखें:", 
     "The dashboard in a terminal. It shows six errors of the project my-shop, with the file of each one.":
-      "Dashboard di termînalekê de. Şeş çewtiyên projeya my-shop nîşan dide, bi pela her yekê re.",
+      "Terminal में dashboard। यह my-shop project की छह errors और उनमें से हर एक की file दिखाता है।",
     "Or let Oopsdex look at everything at once, with one line for each part of your project:":
-      "An bila Oopsdex bi carekê li her tiştî binêre, bi yek rêzê ji bo her beşa projeya te:",
-    "Explain one error:":
-      "Çewtiyekê rave bike:",
+      "या Oopsdex को एक ही बार में सब कुछ जाँचने दें, जिसमें आपके project के हर हिस्से के लिए एक line होगी:",
+    "Explain one error:": 
+      "एक error समझाएँ:",
     "Put <code>oopsdex run --</code> before a command, and Oopsdex explains its errors when it fails:":
-      "<code>oopsdex run --</code> li ber fermanekê deyne, û Oopsdex çewtiyên wê rave dike dema bi ser nakeve:",
+      "किसी command से पहले <code>oopsdex run --</code> लगाएँ। अगर command fail होती है, तो Oopsdex उसकी errors समझाता है:",
     "Before you share a log, hide its passwords, keys and email addresses, here or <1>in your browser</1>:":
-      "Berî ku tu logekê parve bikî, şîfre, kilît û navnîşanên e-nameyê yên wê veşêre, li vir an <1>di geroka xwe de</1>:",
-    "Good to know":
-      "Baş e ku bizanî",
+      "Log साझा करने से पहले उसमें मौजूद passwords, keys और email addresses छिपा दें। आप यह यहाँ या <1>अपने browser में</1> कर सकते हैं:",    
+    "Good to know": 
+      "जानने योग्य बातें",
     "To update Oopsdex later, run <code>oopsdex update</code>. It shows the command for your computer, and <code>oopsdex update --install</code> installs it if you downloaded Oopsdex from GitHub. If your copy doesn't know this command yet, install it again.":
-      "Ji bo nûkirina Oopsdexê di pêşerojê de, <code>oopsdex update</code> bixebitîne. Ew fermana ji bo komputera te nîşan dide, û <code>oopsdex update --install</code> wê saz dike heke te Oopsdex ji GitHubê daxistibe. Heke guhertoya te hîn vê fermanê nas neke, wê dîsa saz bike.",
+      "बाद में Oopsdex को update करने के लिए <code>oopsdex update</code> चलाएँ। यह आपके computer के लिए command दिखाता है। अगर आपने Oopsdex को GitHub से डाउनलोड किया है, तो <code>oopsdex update --install</code> इसे install कर देता है। अगर आपका version अभी इस command को नहीं पहचानता, तो इसे दोबारा install करें।",
     "Do you have <1>Node.js</1>? Then you can start Oopsdex without installing it, and every command works like this:":
-      "<1>Node.js</1> li cem te heye? Wê demê tu dikarî Oopsdexê bêyî sazkirinê bidî destpêkirin, û her ferman wiha dixebite:",
+      "क्या आपके पास <1>Node.js</1> है? तो आप Oopsdex को install किए बिना चला सकते हैं और हर command इसी तरह काम करती है:",
     "Do you use <1>Scoop</1> on Windows? Then this works too:":
-      "Tu li Windowsê <1>Scoop</1> bi kar tînî? Wê demê ev jî dixebite:",
+      "क्या आप Windows पर <1>Scoop</1> इस्तेमाल करते हैं? तो यह तरीका भी काम करता है:",
     "Do you have Go? Then this works too:":
-      "Go li cem te heye? Wê demê ev jî dixebite:",
+      "क्या आपके पास Go है? तो यह तरीका भी काम करता है:",
     "Every file has a proof from GitHub that it comes from our release workflow and nobody changed it. This checks it:":
-      "Her pel belgeyeke GitHubê heye ku ew ji release workflow a me tê û kesî ew neguhertiye. Ev wê kontrol dike:",
+      "हर फ़ाइल के साथ GitHub का एक प्रमाण होता है, जो बताता है कि वह हमारे release workflow से आई है और किसी ने उसमें बदलाव नहीं किया है। इसे जाँचने के लिए यह command इस्तेमाल करें:",
     "<1>Check a download</1> also shows it without an account at GitHub, with <code>cosign verify-blob</code>.":
-      "<1>Daxistinekê kontrol bike</1> nîşan dide ku ew bêyî hesabê GitHubê jî çawa dibe, bi <code>cosign verify-blob</code>.",
+      "<code>cosign verify-blob</code> की मदद से <1>डाउनलोड को जाँचें</1>। इसके लिए GitHub account की भी ज़रूरत नहीं है।",
     "<1>Checksums</1> and <2>older versions</2>":
-      "<1>Checksum</1> û <2>guhertoyên kevntir</2>",
+      "<1>Checksums</1> और <2>पुराने versions</2>",
     "In VS Code":
-      "Di VS Code de",
+      "VS Code में",
     "The extension underlines possible security problems while you write the code, with the risk and the fix. Select an error, right-click and choose \"Oopsdex: Explain this error\": the cause and the fix open next to your code.":
-      "Dema tu kodê dinivîsî, pêvek xêzekê dikişîne binê pirsgirêkên ewlehiyê yên gengaz, bi rîsk û çareseriyê re. Çewtiyekê hilbijêre, bi mişkê li rastê bitikîne û \"Oopsdex: Explain this error\" hilbijêre: sedem û çareserî li kêleka koda te vedibin.",
+      "जब आप code लिखते हैं, तो यह extension संभावित security समस्याओं को underline करके उनका जोखिम और समाधान दिखाता है। किसी error को select करें, right-click करें और \"Oopsdex: Explain this error\" चुनें। इसका कारण और समाधान आपके code के बगल में खुल जाएगा।",
     "It uses the program, so install Oopsdex first. Then search for \"Oopsdex\" in the Extensions view, or run:":
-      "Ew bernameyê bi kar tîne, loma pêşî Oopsdexê saz bike. Paşê di beşa Extensions de li \"Oopsdex\" bigere, an vê bixebitîne:",
+      "यह Oopsdex program का इस्तेमाल करता है, इसलिए पहले Oopsdex install करें। फिर Extensions view में \"Oopsdex\" खोजें या यह command चलाएँ:",
     "In VSCodium, Cursor and Windsurf, search for \"Oopsdex\" there too: it's on Open VSX.":
-      "Di VSCodium, Cursor û Windsurf de jî li \"Oopsdex\" bigere: ew li Open VSX heye.",
+      "VSCodium, Cursor और Windsurf में भी \"Oopsdex\" खोजें। यह Open VSX पर उपलब्ध है।",
     "Visual Studio Marketplace":
       "Visual Studio Marketplace",
     "Open VSX":
       "Open VSX",
     "Use it in your AI tool":
-      "Di amûra xwe ya AI de bi kar bîne",
+      "इसे अपने AI tool में इस्तेमाल करें",
     "Claude Code, Codex, Gemini CLI, Cursor, VS Code and Claude Desktop can use the handbook directly. When your build fails, the AI looks up a reviewed fix instead of guessing, and it can check your code for security problems.":
-      "Claude Code, Codex, Gemini CLI, Cursor, VS Code û Claude Desktop dikarin rêberê rasterast bi kar bînin. Dema builda te bi ser nakeve, AI li şûna texmînkirinê li çareseriyeke kontrolkirî digere, û dikare koda te ji bo pirsgirêkên ewlehiyê kontrol bike.",
+      "Claude Code, Codex, Gemini CLI, Cursor, VS Code और Claude Desktop इस handbook का सीधे इस्तेमाल कर सकते हैं। जब आपका build fail होता है, तो AI अंदाज़ा लगाने के बजाय पहले से जाँचा हुआ समाधान खोजता है। यह आपके code में security समस्याएँ भी जाँच सकता है।",
     "Oopsdex only reads, and only the files of your project. It needs no internet for this, except to look for known security problems in your packages: then it sends their names and versions to OSV.dev. Install it first, then run this in the folder of your project:":
-      "Oopsdex tenê dixwîne, û tenê pelên projeya te. Ji bo vê înternet ne pêwîst e, ji bilî lêgerîna li pirsgirêkên ewlehiyê yên naskirî di pakêtên te de: wê demê nav û guhertoyên wan ji OSV.dev re dişîne. Pêşî wê saz bike, paşê vê di peldanka projeya xwe de bixebitîne:",
+      "Oopsdex केवल आपके project की files को पढ़ता है। इसके लिए internet की ज़रूरत नहीं होती। लेकिन packages में जानी-पहचानी security समस्याएँ खोजने के लिए यह उनके नाम और versions OSV.dev को भेजता है। पहले इसे install करें, फिर अपने project के folder में यह command चलाएँ:",
     "That is for Claude Code. The others are under \"Other AI tools\".":
-      "Ev ji bo Claude Code ye. Yên din di \"Amûrên din ên AI\" de ne.",
+      "यह Claude Code के लिए है। बाकी tools के विकल्प \"Other AI tools\" में हैं।",
     "Other AI tools":
-      "Amûrên din ên AI",
-    "Online, without installing":
-      "Online, bêyî sazkirinê",
+      "अन्य AI tools",
+    "Online, without installing": 
+      "बिना install किए online इस्तेमाल करें",
     "Add this address as a connector, for example in the Claude app under Settings → Connectors → Add custom connector, or in ChatGPT:":
-      "Vê navnîşanê wek connector lê zêde bike, wek nimûne di sepana Claude de li Settings → Connectors → Add custom connector, an di ChatGPT de:",
+      "इस address को connector के रूप में जोड़ें। उदाहरण के लिए, Claude app में Settings → Connectors → Add custom connector के अंतर्गत या ChatGPT में:",
     "In Codex: <code>codex mcp add oopsdex --url</code> and the address. In Gemini CLI: <code>gemini mcp add --transport http oopsdex</code> and the address.":
-      "Di Codex de: <code>codex mcp add oopsdex --url</code> û navnîşan. Di Gemini CLI de: <code>gemini mcp add --transport http oopsdex</code> û navnîşan.",
+      "Codex में: <code>codex mcp add oopsdex --url</code> और उसके बाद address दें। Gemini CLI में: <code>gemini mcp add --transport http oopsdex</code> और उसके बाद address दें।",
     "It explains errors, searches the handbook and checks a piece of code that you give it, but it can't read your files. What you send goes to our server on Cloudflare, which saves nothing: see <1>privacy</1>.":
-      "Ew çewtiyan rave dike, di rêberê de digere û perçeya koda ku tu didî wê kontrol dike, lê nikare pelên te bixwîne. Tiştê ku tu dişînî diçe servera me ya li Cloudflare, ku tiştekî tomar nake: li <1>nepenî</1> binêre.",
-    "Codex":
+      "यह errors समझाता है, handbook में खोज करता है और आपके दिए हुए code के हिस्से को जाँचता है, लेकिन आपकी files नहीं पढ़ सकता। आप जो भी भेजते हैं, वह Cloudflare पर हमारे server तक जाता है, जहाँ कुछ भी save नहीं किया जाता। अधिक जानकारी के लिए <1>privacy</1> देखें।",
+    "Codex": 
       "Codex",
     "Run this once. Codex then uses Oopsdex in every project:":
-      "Vê carekê bixebitîne. Paşê Codex di her projeyê de Oopsdexê bi kar tîne:",
-    "Gemini CLI":
+      "इसे एक बार चलाएँ। इसके बाद Codex हर project में Oopsdex का इस्तेमाल करेगा:",
+    "Gemini CLI": 
       "Gemini CLI",
     "Run this in the folder of your project. Gemini only uses it in folders that you trust:":
-      "Vê di peldanka projeya xwe de bixebitîne. Gemini wê tenê di peldankên ku tu pê bawer î de bi kar tîne:",
-    "Cursor":
+      "इसे अपने project के folder में चलाएँ। Gemini इसका इस्तेमाल केवल उन्हीं folders में करेगा जिन पर आप भरोसा करते हैं:",
+    "Cursor": 
       "Cursor",
     "Save this as <code>.cursor/mcp.json</code> in your project:":
-      "Vê wek <code>.cursor/mcp.json</code> di projeya xwe de tomar bike:",
-    "VS Code":
+      "इसे अपने project में <code>.cursor/mcp.json</code> नाम से save करें:",
+    "VS Code": 
       "VS Code",
     "Save this as <code>.vscode/mcp.json</code> in your project:":
-      "Vê wek <code>.vscode/mcp.json</code> di projeya xwe de tomar bike:",
-    "Claude Desktop":
+      "इसे अपने project में <code>.vscode/mcp.json</code> नाम से save करें:",
+    "Claude Desktop": 
       "Claude Desktop",
-    "Download for Claude Desktop":
-      "Daxîne ji bo Claude Desktop",
+    "Download for Claude Desktop": 
+      "Claude Desktop के लिए डाउनलोड करें",
     "Open the file. Claude Desktop installs it and asks for the folder of your project. You don't need to install Oopsdex for this.":
-      "Pelê veke. Claude Desktop wê saz dike û peldanka projeya te dipirse. Ji bo vê ne pêwîst e ku tu Oopsdexê saz bikî.",
+      "फ़ाइल खोलें। Claude Desktop इसे install कर देगा और आपके project का folder पूछेगा। इसके लिए Oopsdex को अलग से install करने की ज़रूरत नहीं है।",
     "Or add this to <code>claude_desktop_config.json</code> yourself, with the folder of your project:":
-      "An vê bi xwe li <code>claude_desktop_config.json</code> zêde bike, bi peldanka projeya xwe re:",
+      "या अपने project के folder के साथ इसे खुद <code>claude_desktop_config.json</code> में जोड़ें:",
     "If your AI tool can't find <code>oopsdex</code>, write its whole path in <code>command</code>. The AI tool sends what Oopsdex returns to its AI model. <1>More about AI tools</1>":
-      "Heke amûra te ya AI <code>oopsdex</code> nebîne, riya wê ya tevahî di <code>command</code> de binivîse. Amûr tiştê ku Oopsdex vedigerîne ji modela xwe ya AI re dişîne. <1>Bêtir li ser amûrên AI</1>",
-    "ARM computers":
-      "Komputerên ARM",
-    "PowerShell":
+      "अगर आपका AI tool <code>oopsdex</code> को नहीं ढूँढ पा रहा है, तो उसका पूरा path <code>command</code> में लिखें। AI tool, Oopsdex से मिले परिणाम को अपने AI model को भेजता है। <1>AI tools के बारे में और जानें</1>",
+    "ARM computers": 
+      "ARM computers",
+    "PowerShell": 
       "PowerShell",
     "Oopsdex isn't signed yet, so Windows may warn you the first time. Choose More info, then Run anyway.":
-      "Oopsdex hîn ne îmzekirî ye, loma dibe ku Windows cara yekem te hişyar bike. More info hilbijêre, paşê Run anyway.",
-    "Intel chip":
-      "Çîpa Intel",
-    "Terminal":
-      "Termînal",
+      "Oopsdex अभी digitally signed नहीं है, इसलिए पहली बार Windows आपको चेतावनी दे सकता है। More info चुनें और फिर Run anyway पर क्लिक करें।",
+    "Intel chip": 
+      "Intel chip",
+    "Terminal": 
+      "Terminal",
     "Oopsdex isn't signed yet, so macOS may block it the first time. Allow it in System Settings, under Privacy & Security.":
-      "Oopsdex hîn ne îmzekirî ye, loma dibe ku macOS cara yekem wê asteng bike. Di System Settings de, di bin Privacy & Security de destûrê bidê.",
-    "a terminal":
-      "termînalekê",
+      "Oopsdex अभी digitally signed नहीं है, इसलिए macOS पहली बार इसे block कर सकता है। System Settings में Privacy & Security के अंतर्गत इसे अनुमति दें।",
+    "a terminal": 
+      "एक terminal",
     "Open tasks for your first pull request, bigger ones, and errors that you solved: what to do, where to start, and how we help.":
-      "Karên vekirî ji bo pull requesta te ya yekem, karên mezintir, û çewtiyên ku te çareser kirine: çi bikî, li ku dest pê bikî, û em çawa alîkar in.",
+      "आपके पहले pull request, बड़े tasks और आपके द्वारा ठीक की गई errors के लिए खुले tasks देखें: क्या करना है, कहाँ से शुरू करना है और हम आपकी मदद कैसे करेंगे।",
     "1 more task is taken right now: somebody works on it.":
-      "1 karê din niha hatiye girtin: kesek li ser dixebite.",
+      "अभी 1 और task किसी ने ले रखा है और उस पर काम कर रहा है।",
     "{1} more tasks are taken right now: somebody works on them.":
-      "{1} karên din niha hatine girtin: hin kes li ser dixebitin.",
+      "अभी {1} और tasks लोगों ने ले रखे हैं और उन पर काम कर रहे हैं।",
     "Pick a task that fits what you know. Each one says why it matters, where to start in the code, and when it's done.":
-      "Karekî ku li zanîna te tê hilbijêre. Her yek dibêje çima girîng e, li ku ya kodê dest pê bikî, û kengî qediyayî ye.",
+      "अपनी जानकारी और skills के अनुसार कोई task चुनें। हर task में बताया गया है कि वह क्यों ज़रूरी है, code में कहाँ से शुरू करना है और उसे कब पूरा माना जाएगा।",
     "Pick a task.":
-      "Karekî hilbijêre.",
-    "Tap it to read all of it on GitHub.":
-      "Lê bitikîne da ku hemûyî li GitHubê bixwînî.",
+      "एक task चुनें।",
+    "Tap it to read all of it on GitHub.": 
+      "GitHub पर उसकी पूरी जानकारी पढ़ने के लिए उस पर क्लिक करें।",
     "Write <code>/take</code> in a comment,":
-      "Di şîroveyekê de <code>/take</code> binivîse,",
+      "किसी comment में <code>/take</code> लिखें,",
     "and it is yours. Nobody else starts the same one.":
-      "û ew ê te ye. Kesekî din bi heman karî dest pê nake.",
-    "Open a pull request.":
-      "Pull requestekê veke.",
+      "और वह task आपका हो जाएगा। कोई दूसरा व्यक्ति उसी task पर काम शुरू नहीं करेगा।",
+    "Open a pull request.": 
+      "एक pull request खोलें।",
     "<1>CONTRIBUTING.md</1> sets you up in minutes.":
-      "<1>CONTRIBUTING.md</1> te di çend deqeyan de amade dike.",
-    "Get a review,":
-      "Kontrola koda xwe bistîne,",
+      "<1>CONTRIBUTING.md</1> कुछ ही मिनटों में आपको शुरुआत करने में मदद करता है।",
+    "Get a review,": 
+      "अपने code का review करवाएँ,",
     "usually within a day, and your picture on our start page.":
-      "bi gelemperî di rojekê de, û wêneyê te dikeve rûpela me ya destpêkê.",
-    "How hard":
-      "Çiqas dijwar",
-    "All":
-      "Hemû",
-    "Easy":
-      "Hêsan",
-    "Medium":
-      "Navîn",
-    "Hard":
-      "Dijwar",
-    "Expert":
-      "Pispor",
-    "Kind":
-      "Cure",
-    "Code":
-      "Kod",
-    "Add an error":
-      "Çewtiyekê lê zêde bike",
-    "Add a security check":
-      "Kontroleke ewlehiyê lê zêde bike",
-    "Add an example":
-      "Nimûneyekê lê zêde bike",
-    "Add a fix":
-      "Çareseriyekê lê zêde bike",
-    "Translate the website":
-      "Malperê wergerîne",
-    "1 open task":
-      "1 karê vekirî",
-    "{1} open tasks":
-      "{1} karên vekirî",
+      "आमतौर पर एक दिन के अंदर, और आपका फोटो हमारे homepage पर दिखाई देगा।",
+    "How hard": 
+      "कितना मुश्किल",
+    "All": 
+      "सभी",
+    "Easy": 
+      "आसान",
+    "Medium": 
+      "मध्यम",
+    "Hard": 
+      "कठिन",
+    "Expert": 
+      "विशेषज्ञ",
+    "Kind": 
+      "प्रकार",
+    "Code": 
+      "Code",
+    "Add an error": 
+      "एक error जोड़ें",
+    "Add a security check": 
+      "एक security check जोड़ें",
+    "Add an example": 
+      "एक उदाहरण जोड़ें",
+    "Add a fix": 
+      "एक समाधान जोड़ें",
+    "Translate the website": 
+      "वेबसाइट का अनुवाद करें",
+    "1 open task": 
+      "1 खुला task",
+    "{1} open tasks": 
+      "{1} खुले tasks",
     "No open task fits all of these filters. Try another one, or <1>ask us on Discord</1> what you could do.":
-      "Tu karê vekirî li hemû van parzûnan nayê. Yekî din biceribîne, an <1>li Discordê ji me bipirse</1> ku tu dikarî çi bikî.",
-    "More tasks":
-      "Karên din",
+      "कोई भी खुला task इन सभी filters से मेल नहीं खाता। कोई दूसरा filter आज़माएँ या <1>Discord पर हमसे पूछें</1> कि आप क्या कर सकते हैं।",
+    "More tasks": 
+      "और tasks",
     "The open tasks are <1>on GitHub</1>.":
       "Karên vekirî <1>li GitHubê</1> ne.",
     "Do you know an error that isn't here yet? <1>Add it to the handbook</1>. Questions? Ask on the task, or <2>on our Discord</2>.":
