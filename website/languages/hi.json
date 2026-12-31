@@ -507,67 +507,67 @@
       "{1} के code में कोई जानी-पहचानी समस्या नहीं मिली। इसका मतलब यह नहीं है कि वह पूरी तरह सुरक्षित है।",
     "Found 1 package. See below.":
       "1 package मिला। नीचे देखें।",
-        "Found {1} packages. See below.":
-        "{1} packages मिले। नीचे देखें।",
+    "Found {1} packages. See below.":
+      "{1} packages मिले। नीचे देखें।",
     "Found no package to look up in {1}.":
-        "{1} में जाँचने के लिए कोई package नहीं मिला।",
+      "{1} में जाँचने के लिए कोई package नहीं मिला।",
     "Found no code and no list of packages in {1} that Oopsdex knows. Open the main folder of a project, a ZIP of it, or a file like package-lock.json.":
-        "{1} में ऐसा कोई code या packages की list नहीं मिली जिसे Oopsdex पहचानता हो। किसी project का main folder, उसकी ZIP फ़ाइल या package-lock.json जैसी फ़ाइल खोलें।",
+      "{1} में ऐसा कोई code या packages की list नहीं मिली जिसे Oopsdex पहचानता हो। किसी project का main folder, उसकी ZIP फ़ाइल या package-lock.json जैसी फ़ाइल खोलें।",
     "Read 1 code file.":
-        "1 code फ़ाइल पढ़ी गई।",
+      "1 code फ़ाइल पढ़ी गई।",
     "Read {1} code files.":
-        "{1} code फ़ाइलें पढ़ी गईं।",
+      "{1} code फ़ाइलें पढ़ी गईं।",
     "Read 1 other file.":
-        "1 अन्य फ़ाइल पढ़ी गई।",
+      "1 अन्य फ़ाइल पढ़ी गई।",
     "Read {1} other files.":
-        "{1} अन्य फ़ाइलें पढ़ी गईं।",
+      "{1} अन्य फ़ाइलें पढ़ी गईं।",
     "Tests and installed packages are left out.":
-        "Tests और install किए गए packages को शामिल नहीं किया गया है।",
+      "Tests और install किए गए packages को शामिल नहीं किया गया है।",
     "Check again":
-        "दोबारा जाँचें",
+      "दोबारा जाँचें",
     "Open one ZIP at a time, without other files.":
-        "एक बार में केवल एक ZIP खोलें, दूसरी files के बिना।",
+      "एक बार में केवल एक ZIP खोलें, दूसरी files के बिना।",
     "Your browser may call it “upload”, but your files stay on this device. Safari hides files like .env from this page. To check them too, open a ZIP.":
-        "आपका browser इसे “upload” कह सकता है, लेकिन आपकी files इसी device पर रहती हैं। Safari इस page से .env जैसी files छिपाता है। उन्हें भी जाँचने के लिए ZIP खोलें।",
+      "आपका browser इसे “upload” कह सकता है, लेकिन आपकी files इसी device पर रहती हैं। Safari इस page से .env जैसी files छिपाता है। उन्हें भी जाँचने के लिए ZIP खोलें।",
     "the example":
-        "उदाहरण",
+      "उदाहरण",
     "Open one folder at a time, without other files.":
-        "एक बार में केवल एक folder खोलें, दूसरी files के बिना।",
+      "एक बार में केवल एक folder खोलें, दूसरी files के बिना।",
     "Security check":
-        "Security जाँच",
+      "Security जाँच",
     "Go":
-        "Go",
+      "Go",
     "No Go needed":
-        "Go की ज़रूरत नहीं है",
+      "Go की ज़रूरत नहीं है",
     "Test apps":
-        "Test apps",
+      "Test apps",
     "Tools":
-        "Tools",
+      "Tools",
     "Website":
-        "वेबसाइट",
+      "वेबसाइट",
     "{1} January":
-        "{1} जनवरी",
+      "{1} जनवरी",
     "{1} February":
-        "{1} फ़रवरी",
+      "{1} फ़रवरी",
     "{1} March":
-        "{1} मार्च",
+      "{1} मार्च",
     "{1} April":
-        "{1} अप्रैल",
+      "{1} अप्रैल",
     "{1} May":
-        "{1} मई",
+      "{1} मई",
     "{1} June":
-        "{1} जून",
+      "{1} जून",
     "{1} July":
-        "{1} जुलाई",
+      "{1} जुलाई",
     "{1} August":
-        "{1} अगस्त",
+      "{1} अगस्त",
     "{1} September":
-        "{1} सितंबर",
+      "{1} सितंबर",
     "{1} October":
-        "{1} अक्टूबर",
+      "{1} अक्टूबर",
     "{1} November":
-        "{1} नवंबर",
+      "{1} नवंबर",
     "{1} December":
-        "{1} दिसंबर"
+      "{1} दिसंबर"
   }
 }
