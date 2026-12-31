@@ -1,0 +1,50 @@
+package guard
+
+import (
+	"context"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"syscall"
+
+	"golang.org/x/sys/windows"
+)
+
+func hideWindow(cmd *exec.Cmd) { cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true} }
+
+// scan asks Microsoft Defender. It only reports: with -DisableRemediation, it doesn't delete the file.
+func scan(ctx context.Context, file string, _ int64) Scan {
+	program := defender()
+	if program == "" {
+		return Scan{Problem: "Microsoft Defender isn't on this computer. If you have another antivirus program, scan the file with it."}
+	}
+	out, code, err := ask(ctx, program, "-Scan", "-ScanType", "3", "-File", file, "-DisableRemediation")
+	if err != nil {
+		return notLooked(defenderName, err)
+	}
+	return readDefender(out, code, file)
+}
+
+// defender finds the newest MpCmdRun.exe. Windows keeps the older versions too. It asks Windows for the
+// folders: without the variable PROGRAMDATA, their names would lead into the current folder.
+func defender() string {
+	if data, err := windows.KnownFolderPath(windows.FOLDERID_ProgramData, 0); err == nil && filepath.IsAbs(data) {
+		platform := filepath.Join(data, `Microsoft\Windows Defender\Platform`)
+		var versions []string
+		folders, _ := os.ReadDir(platform)
+		for _, f := range folders {
+			if isFile(filepath.Join(platform, f.Name(), "MpCmdRun.exe")) {
+				versions = append(versions, f.Name())
+			}
+		}
+		if newest := newestVersion(versions); newest != "" {
+			return filepath.Join(platform, newest, "MpCmdRun.exe")
+		}
+	}
+	if programs, err := windows.KnownFolderPath(windows.FOLDERID_ProgramFiles, 0); err == nil && filepath.IsAbs(programs) {
+		if program := filepath.Join(programs, `Windows Defender\MpCmdRun.exe`); isFile(program) {
+			return program
+		}
+	}
+	return ""
+}

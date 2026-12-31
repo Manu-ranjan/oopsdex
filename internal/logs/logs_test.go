@@ -69,6 +69,22 @@ func TestEachLine(t *testing.T) {
 	}
 }
 
+func TestRawLines(t *testing.T) {
+	for _, tt := range []struct {
+		text string
+		want []string
+	}{
+		{"a\rb\x00\r\n\x1b[31mc", []string{"1 a\rb\x00", "2 \x1b[31mc"}},
+		{"\xff\xfea\x00\r\x00b\x00\n\x00", []string{"1 a\rb"}},
+		{"\x1f\x8b no\n", []string{"1 \x1f\x8b no"}}, // a script runs as it is
+	} {
+		var got []string
+		if err := RawLines(strings.NewReader(tt.text), func(number int, line []byte) { got = append(got, fmt.Sprint(number, " ", string(line))) }); err != nil || !reflect.DeepEqual(got, tt.want) {
+			t.Errorf("%q: %v %q", tt.text, err, got)
+		}
+	}
+}
+
 func TestEachLineCutOffUTF16(t *testing.T) {
 	data := toUTF16("abc", binary.LittleEndian)
 	if lines, _ := readLines(t, data[:len(data)-1]); !reflect.DeepEqual(lines, []string{"ab"}) {
@@ -132,13 +148,17 @@ func TestEachLineReadError(t *testing.T) {
 
 func TestClean(t *testing.T) {
 	for in, want := range map[string]string{
-		"plain\ttext":                        "plain\ttext",
-		"\x1b[31mnpm\x1b[0m \x1b[1;31merror": "npm error",
-		"a\x00b\x07c":                        "abc",
-		"title\x1b]0;evil\x07":               "title]0;evil",
-		"cut off \x1b[31":                    "cut off ",
-		"C1 \u009b31m":                       "C1 31m",
-		"bad utf-8 \xff ok":                  "bad utf-8 \xff ok",
+		"plain\ttext":                           "plain\ttext",
+		"\x1b[31mnpm\x1b[0m \x1b[1;31merror":    "npm error",
+		"a\x00b\x07c":                           "abc",
+		"title\x1b]0;evil\x07":                  "title",
+		"\x1b[31mReferenceError: x\x1b(B\x1b[m": "ReferenceError: x",
+		"see \x1b]8;;https://example.com\x1b\\the docs\x1b]8;;\x1b\\ end": "see the docs end",
+		"cut off \x1b[31":                "cut off ",
+		"C1 \u009b31m":                   "C1 31m",
+		"^[[1m^[[31mnpm^[[39m error^[[K": "npm error", // written out with letters
+		"^[a-z]+ and ^[[a-z]":            "^[a-z]+ and ^[[a-z]",
+		"bad utf-8 \xff ok":              "bad utf-8 \xff ok",
 	} {
 		if got := string(clean([]byte(in))); got != want {
 			t.Errorf("clean(%q) = %q, want %q", in, got, want)

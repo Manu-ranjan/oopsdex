@@ -1,0 +1,1152 @@
+{
+ "updates/js/nextjs-16/empty-pages": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: shoes\"\n/search?q=red shows \"Results for: red\""
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: \"\n/search?q=red shows \"Results for: \""
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: shoes\"\n/search?q=red shows \"Results for: red\""
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: \"\n/search?q=red shows \"Results for: \""
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: shoes\"\n/search?q=red shows \"Results for: red\"",
+    "mark": "48d05f84"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "/products/shoes shows \"Product: shoes\"\n/search?q=red shows \"Results for: red\"",
+    "mark": "48d05f84"
+   }
+  ]
+ },
+ "updates/js/nextjs-16/empty-sitemap": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 2\nProducts in /products/sitemap/1.xml: 2"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 0\nProducts in /products/sitemap/1.xml: 0"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 0\nProducts in /products/sitemap/1.xml: 0"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 0\nProducts in /products/sitemap/1.xml: 0"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 2\nProducts in /products/sitemap/1.xml: 2",
+    "mark": "d8dbf629"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 2\nProducts in /products/sitemap/1.xml: 2",
+    "mark": "d8dbf629"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "Products in /products/sitemap/0.xml: 2\nProducts in /products/sitemap/1.xml: 2",
+    "mark": "d8dbf629"
+   }
+  ]
+ },
+ "updates/js/nextjs-16/no-linter": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build stops, because the linter finds a mistake"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build passes, and the wrong price goes online"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build passes, and the wrong price goes online"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build passes, and the wrong price goes online"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build stops, because the linter finds a mistake",
+    "mark": "29b1cb34"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build stops, because the linter finds a mistake",
+    "mark": "29b1cb34"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0",
+     "ESLint 9.39.5"
+    ],
+    "shows": "The build stops, because the linter finds a mistake",
+    "mark": "29b1cb34"
+   }
+  ]
+ },
+ "updates/js/nextjs-16/old-photos": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 1 min"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 240 min"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 240 min"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 240 min"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 1 min",
+    "mark": "1decf11a"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 1 min",
+    "mark": "1decf11a"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The photo is kept for 1 min",
+    "mark": "1decf11a"
+   }
+  ]
+ },
+ "updates/js/nextjs-16/photo-quality": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 100\nHTTP 200"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 75\nHTTP 200"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 75\nHTTP 200"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 75\nHTTP 200"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 100\nHTTP 200",
+    "mark": "c05c3c08"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 100\nHTTP 200",
+    "mark": "c05c3c08"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The quality of the photo: 100\nHTTP 200",
+    "mark": "c05c3c08"
+   }
+  ]
+ },
+ "updates/js/nextjs-16/slow-scroll": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Next.js 15.5.31",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts at the top"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts far below, and scrolls up"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts far below, and scrolls up"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts far below, and scrolls up"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts at the top",
+    "mark": "1d669755"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts at the top",
+    "mark": "1d669755"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Next.js 16.5.3",
+     "Node.js 22.24.0"
+    ],
+    "shows": "The new page starts at the top",
+    "mark": "1d669755"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/border-color": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(229, 231, 235)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(0, 0, 0)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(229, 231, 235)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(0, 0, 0)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(229, 231, 235)",
+    "mark": "ee38a83d"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The border: rgb(229, 231, 235)",
+    "mark": "ee38a83d"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/css-variables": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgb(200, 30, 90)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgba(0, 0, 0, 0)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgb(200, 30, 90)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgba(0, 0, 0, 0)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgb(200, 30, 90)",
+    "mark": "c32fa92d"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The background: rgb(200, 30, 90)",
+    "mark": "c32fa92d"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/dialog-corner": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 480px on the left, 480px on the right"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 0px on the left, 960px on the right"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 0px on the left, 960px on the right"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 0px on the left, 960px on the right"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 480px on the left, 480px on the right",
+    "mark": "41809e54"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 480px on the left, 480px on the right",
+    "mark": "41809e54"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "Free space: 480px on the left, 480px on the right",
+    "mark": "41809e54"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/focus-ring": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 3px, rgba(59, 130, 246, 0.5)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 1px, rgb(0, 0, 0)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 3px, rgb(0, 0, 0)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 1px, rgb(0, 0, 0)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 3px, rgba(59, 130, 246, 0.5)",
+    "mark": "21f45c01"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 3px, rgba(59, 130, 246, 0.5)",
+    "mark": "21f45c01"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The ring: 3px, rgba(59, 130, 246, 0.5)",
+    "mark": "21f45c01"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/hover-on-phones": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is visible"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is invisible"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is invisible"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is invisible"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is visible",
+    "mark": "2a233a29"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is visible",
+    "mark": "2a233a29"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "After a tap on the card, the button is visible",
+    "mark": "2a233a29"
+   }
+  ]
+ },
+ "updates/js/tailwind-4/small-sizes": {
+  "date": "2026-12-31",
+  "runs": [
+   {
+    "with": [
+     "Tailwind CSS 3.4.19",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 2px\nThe shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\nThe picture: blur(4px)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 4px\nThe shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px\nThe picture: blur(8px)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 2px\nThe shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\nThe picture: blur(4px)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 4px\nThe shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px\nThe picture: blur(8px)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 2px\nThe shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\nThe picture: blur(4px)",
+    "mark": "95ae7b83"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Tailwind CSS 4.3.5",
+     "Chrome 159.0.8154.112"
+    ],
+    "shows": "The corners: 2px\nThe shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\nThe picture: blur(4px)",
+    "mark": "95ae7b83"
+   }
+  ]
+ },
+ "updates/php/laravel-13/cached-models": {
+  "date": "2026-12-30",
+  "runs": [
+   {
+    "with": [
+     "Laravel 12.78.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: {\"__PHP_Incomplete_Class_Name\":\"Illuminate\\\\Database\\\\Eloquent\\\\Collection\"} (HTTP 200)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: {\"__PHP_Incomplete_Class_Name\":\"Illuminate\\\\Database\\\\Eloquent\\\\Collection\"} (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1,
+     2
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)",
+    "mark": "1d09811a"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1,
+     2
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "First request:  [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)\nSecond request: [{\"id\":1,\"name\":\"Shirt\"}] (HTTP 200)",
+    "mark": "1d09811a"
+   }
+  ]
+ },
+ "updates/php/laravel-13/domain-routes": {
+  "date": "2026-12-30",
+  "runs": [
+   {
+    "with": [
+     "Laravel 12.78.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The login page (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The page login of the shop www (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The page login of the shop www (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The page login of the shop www (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The login page (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)",
+    "mark": "9988204f"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The login page (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)",
+    "mark": "9988204f"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "www.example.com/login: The login page (HTTP 200)\nwww.example.com/about: The page about of the shop www (HTTP 200)",
+    "mark": "9988204f"
+   }
+  ]
+ },
+ "updates/php/laravel-13/email-subjects": {
+  "date": "2026-12-30",
+  "runs": [
+   {
+    "with": [
+     "Laravel 12.78.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Passwort zurücksetzen (button: Passwort zurücksetzen)\nSubject: E-Mail-Adresse bestätigen (button: E-Mail-Adresse bestätigen)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Reset your password (button: Passwort zurücksetzen)\nSubject: Verify your email address (button: E-Mail-Adresse bestätigen)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Reset your password (button: Passwort zurücksetzen)\nSubject: Verify your email address (button: E-Mail-Adresse bestätigen)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Reset your password (button: Passwort zurücksetzen)\nSubject: Verify your email address (button: E-Mail-Adresse bestätigen)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Passwort zurücksetzen (button: Passwort zurücksetzen)\nSubject: E-Mail-Adresse bestätigen (button: E-Mail-Adresse bestätigen)",
+    "mark": "99ae9988"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Passwort zurücksetzen (button: Passwort zurücksetzen)\nSubject: E-Mail-Adresse bestätigen (button: E-Mail-Adresse bestätigen)",
+    "mark": "99ae9988"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Subject: Passwort zurücksetzen (button: Passwort zurücksetzen)\nSubject: E-Mail-Adresse bestätigen (button: E-Mail-Adresse bestätigen)",
+    "mark": "99ae9988"
+   }
+  ]
+ },
+ "updates/php/laravel-13/logged-out": {
+  "date": "2026-12-30",
+  "runs": [
+   {
+    "with": [
+     "Laravel 12.78.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Ada (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Ada (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Nobody is logged in (HTTP 200)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Ada (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1,
+     2
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "Ada (HTTP 200)",
+    "mark": "561e07e9"
+   }
+  ]
+ },
+ "updates/php/laravel-13/nested-scope": {
+  "date": "2026-12-30",
+  "runs": [
+   {
+    "with": [
+     "Laravel 12.78.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\"] (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\",\"Laravel secrets\"] (HTTP 200)"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\",\"Laravel secrets\"] (HTTP 200)"
+   },
+   {
+    "app": "a new app",
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\",\"Laravel secrets\"] (HTTP 200)"
+   },
+   {
+    "app": "an updated app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\"] (HTTP 200)",
+    "mark": "d60e19f4"
+   },
+   {
+    "app": "an updated app with the new config files",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\"] (HTTP 200)",
+    "mark": "d60e19f4"
+   },
+   {
+    "app": "a new app",
+    "steps": [
+     1
+    ],
+    "with": [
+     "Laravel 13.50.0",
+     "PHP 8.3.6"
+    ],
+    "shows": "[\"Laravel tips\"] (HTTP 200)",
+    "mark": "d60e19f4"
+   }
+  ]
+ }
+}

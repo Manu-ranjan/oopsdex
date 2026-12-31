@@ -1,5 +1,6 @@
-// The box on the start page, and the copy buttons.
+// The box for errors on the start page, and the copy buttons.
 import { explain, prepare } from "./search.js";
+import { pageLinks } from "./pages.js";
 import { around, t } from "./texts.js";
 
 const ADD = "https://github.com/ultradevx/oopsdex/issues/new/choose";
@@ -28,7 +29,7 @@ for (const box of document.querySelectorAll(".code:not(.sample)")) {
 
 // A long command scrolls inside its box. With the Tab key, people can go to such a box, and then
 // scroll with the arrow keys. A box where everything fits is no extra stop.
-const boxes = [...document.querySelectorAll(".code pre, .clean")];
+const boxes = [...document.querySelectorAll(".code pre, .clean, .lines")];
 const watchSize = new ResizeObserver(() => {
   for (const box of boxes) {
     if (box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight) box.tabIndex = 0;
@@ -87,6 +88,7 @@ function loadSearch() {
     const { errors, similar, similarInAll } = prepare(handbook);
     return {
       explain: (text) => explain(text, errors),
+      entry: (id) => errors.find((entry) => entry.id === id),
       // A few words can also be about security. An error message is only about an error.
       similar: (text) => {
         const few = text.trim().split(/\s+/).length <= 4 && explain(text, []).unknown.length === 0;
@@ -176,9 +178,15 @@ if (quick) {
   quick.hidden = false;
 }
 
-// The menu of the languages closes after a click next to it.
-const languages = document.querySelector(".languages");
-if (languages) addEventListener("pointerdown", (event) => { if (!languages.contains(event.target)) languages.open = false; });
+// The languages and "More" close after a click next to them, and with Escape.
+for (const list of document.querySelectorAll("header details")) {
+  addEventListener("pointerdown", (event) => { if (!list.contains(event.target)) list.open = false; });
+  list.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !list.open) return;
+    list.open = false;
+    list.querySelector("summary").focus();
+  });
+}
 
 // The key / jumps into the search of every page.
 addEventListener("keydown", (event) => {
@@ -230,7 +238,8 @@ if (find) {
     if (!words.length) found.replaceChildren();
     else if (sum) found.replaceChildren(t("{1} found", sum));
     else {
-      found.replaceChildren(...around(t("Nothing found. Try one word less, or <1>paste the whole error</1>."), node("a", { href: document.querySelector(".brand").href })), " ",
+      if (lists.dataset.nothing) return found.replaceChildren(lists.dataset.nothing); // a list without errors
+      found.replaceChildren(...around(t("Nothing found. Try one word less, or <1>paste the whole error</1>."), node("a", { href: `${document.querySelector(".brand").href}#error` })), " ",
         ...around(t("You can also <1>tell us about it</1>."), node("a", { href: ADD })));
       showSimilar(find.value);
     }
@@ -261,6 +270,10 @@ if (find) {
 
 // The most of a file that is read. New errors are at the end of a log.
 const MAX_FILE = 5 * 1024 * 1024;
+// A log up to this size is read from its start, to find its first error.
+const MAX_LONG = 50 * 1024 * 1024;
+// With so many lines, a pasted log doesn't go into the box.
+const HUGE = 5000;
 
 // readLog returns the text of a file, and whether it is only the end of a huge one. The text
 // is empty for a picture or another file that nobody can read.
@@ -280,7 +293,7 @@ const form = document.getElementById("search");
 if (form) {
   const text = document.getElementById("text");
   const result = document.getElementById("result");
-  const [headline, list] = result.children;
+  const [headline, lines, then, list] = result.children;
 
   // Oopsie looks at the mouse, at the text while somebody types, and at the result.
   const face = document.querySelector(".face");
@@ -290,27 +303,71 @@ if (form) {
   };
   const eyes = { found: [0, 0.62], similar: [0.6, 0.5], unknown: [0, 0.2] };
 
-  const show = (words, entries = [], mood = "") => {
+  // near are the lines around the first error of a long log, and more is what to say after them.
+  const show = (words, entries = [], mood = "", { near = [], main, more = [] } = {}) => {
     if (mood && mood !== face.dataset.mood) look(...eyes[mood]);
     face.dataset.mood = mood;
     headline.replaceChildren(...words);
+    const numbers = near.map((line) => line.number.toLocaleString("en"));
+    lines.firstElementChild.replaceChildren(...near.map((line, i) => node("span", { className: line.number === main ? "main" : "" },
+      node("b", {}, numbers[i].padStart(numbers.at(-1).length)), line.text)));
+    lines.hidden = near.length === 0;
+    then.replaceChildren(...more);
+    then.hidden = more.length === 0;
     list.replaceChildren(...results(entries));
     result.hidden = words.length === 0;
   };
 
+  // A long log has many errors, and most of them are only the result of the first one. log.js finds it.
+  const long = import("./check/log.js").catch(() => ({ isLong: () => false }));
+
+  // showLong returns false if the log couldn't be read. Then the page searches in it as in a short text.
+  // It returns null if a newer log came.
+  const showLong = async (log, value, still, note = "", healthy = []) => {
+    if (still()) show([t("Looking for the first error…")]);
+    try {
+      const search = await loadSearch();
+      const found = await (await long).readLong(log, value, search, node("a", { href: ADD }));
+      if (!found || !still()) return null;
+      show([note, ...found.words], found.entries, found.mood, { more: found.entries.length ? [] : healthy, ...found });
+      result.scrollIntoView({ block: "nearest" });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  let shown = ""; // the long log in the box, if the page shows its first error
   const search = async (typing) => {
-    const { words, entries, sure, mood } = await lookUp(text.value, typing);
+    const value = text.value;
+    const still = () => text.value === value; // or somebody went on typing
+    const isLog = (await long).isLong(value);
+    form.classList.toggle("log", isLog);
+    if (isLog) {
+      if (shown === value) return;
+      const done = await showLong(value, value, still);
+      if (done) shown = value;
+      if (done !== false) return;
+    }
+    const { words, entries, sure, mood } = await lookUp(value, typing);
+    if (!still()) return;
+    shown = "";
     show(words, entries, mood);
     return sure;
   };
+
+  // The page asks whether your code is safe, so people also drop their code here. "No error" isn't an answer to that.
+  const onlyErrors = () => around(t("This box only explains errors. To look for security problems, <1>check your project</1>."), node("a", { href: "check/" }));
 
   // openFile looks for errors in a log file. Like the text in the box, it stays in the browser.
   let wait;
   let opened = 0;
   const openFile = async (file, note = "") => {
     const mine = ++opened;
-    const say = (words, entries, mood) => {
-      if (mine === opened) show(words, entries, mood); // or somebody went on with something else
+    const say = (words, entries, mood, more) => {
+      if (mine !== opened) return; // somebody went on with something else
+      show(words, entries, mood, { more });
+      result.scrollIntoView({ block: "nearest" }); // a file can be dropped anywhere on the page
     };
     clearTimeout(wait);
     const name = file.name;
@@ -318,10 +375,15 @@ if (form) {
     try {
       log = await readLog(file);
     } catch {
-      return say([note + t("{1} couldn't be read. You can also paste the error into the box.", name)]);
+      return say([note + t("{1} couldn't be read. You can also paste the error into the box.", name)], [], "", onlyErrors()); // also for most folders
     }
-    if (!file.size) return say([note + t("{1} is empty, or it is a folder. Open a log file.", name)]);
-    if (!log.text) return say([note + t("{1} doesn't look like text. Open a log file, or paste the error into the box.", name)]);
+    if (!file.size) return say([note + t("{1} is empty, or it is a folder. Open a log file.", name)], [], "", onlyErrors());
+    if (!log.text) return say([note + t("{1} doesn't look like text. Open a log file, or paste the error into the box.", name)], [], "", onlyErrors());
+    shown = "";
+    if (file.size <= MAX_LONG && (await long).isLong(log.text) && await showLong(file, log.text, () => mine === opened, `${note}${name}: `, onlyErrors()) !== false) {
+      if (mine === opened) list.querySelector("a")?.focus();
+      return;
+    }
     try {
       search = await loadSearch();
     } catch {
@@ -332,13 +394,29 @@ if (form) {
     const similar = known.length ? [] : search.similar(log.text);
     if (known.length === 1) say([note + t("Found it in {1}:", name)], known, "found");
     else if (known.length) say([note + t("Found {1} errors in {2}. Start with the first one:", known.length, name)], known, "found");
-    else if (similar.length) say([note + (similar.length === 1 ? t("Found no known error in {1}, but this looks similar:", name) : t("Found no known error in {1}, but these look similar:", name))], similar, "similar");
+    else if (similar.length) say([note, ...onlyErrors(), " ", similar.length === 1 ? t("Found no known error in {1}, but this looks similar:", name) : t("Found no known error in {1}, but these look similar:", name)], similar, "similar");
     else {
       say([note, ...around(t("Found no known error in {1}. If it has one and you solve it, please <1>tell us how</1>, so the next person finds it here.", name),
-        node("a", { href: ADD }))], [], "unknown");
+        node("a", { href: ADD }))], [], "unknown", onlyErrors());
     }
     if (mine === opened) list.querySelector("a")?.focus();
   };
+
+  // A browser needs seconds to put a very long log into the box, and the page would freeze. So such a
+  // log is read like a file, and the box stays empty.
+  let isLong = () => false;
+  long.then((log) => { isLong = log.isLong; });
+  text.addEventListener("paste", async (event) => {
+    const log = event.clipboardData?.getData("text/plain") ?? "";
+    if (text.value.trim() || !isLong(log, HUGE)) return;
+    event.preventDefault();
+    const mine = ++opened;
+    clearTimeout(wait);
+    shown = "";
+    if (await showLong(log, log, () => mine === opened) !== false || mine !== opened) return;
+    text.value = log;
+    search(true);
+  });
 
   // The button is for people without a mouse and on phones.
   const file = document.getElementById("file");
@@ -355,7 +433,9 @@ if (form) {
   const hasFile = (event) => event.dataTransfer?.types.includes("Files");
   let inside = 0; // these two events come for every element under the mouse
   addEventListener("dragenter", (event) => {
-    if (hasFile(event)) form.classList.toggle("over", ++inside > 0);
+    if (!hasFile(event)) return;
+    form.classList.toggle("over", ++inside > 0);
+    if (inside === 1) form.scrollIntoView({ block: "nearest" }); // so people see where the file goes
   });
   addEventListener("dragleave", (event) => {
     if (hasFile(event)) form.classList.toggle("over", --inside > 0);
@@ -373,6 +453,18 @@ if (form) {
   });
 
   text.addEventListener("focus", () => loadSearch().catch(() => {}));
+  // Who comes through a link to #error wants to paste. The heading above the box stays in sight.
+  const toBox = () => {
+    if (location.hash === "#error") text.focus({ preventScroll: true });
+  };
+  document.querySelector('.ask a[href="#error"]').addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return; // a new tab
+    event.preventDefault(); // the browser would take the focus away again
+    location.hash = "error";
+    form.closest("section").scrollIntoView(); // the second click doesn't change the address, so nothing would scroll
+    toBox();
+  });
+  addEventListener("load", toBox); // not before, for the same reason
   text.addEventListener("input", () => {
     opened++; // what the file says is old now
     clearTimeout(wait);
@@ -397,8 +489,8 @@ if (form) {
     look(limit((event.clientX - box.left - box.width / 2) / 420, -1, 1), limit((event.clientY - box.bottom) / 260, -1, 0.25));
   });
   text.addEventListener("input", () => {
-    const line = text.value.slice(0, text.selectionStart).split("\n").pop();
-    look(Math.min(line.length, 70) / 35 - 1, 0.25);
+    const length = text.selectionStart - text.value.lastIndexOf("\n", text.selectionStart - 1) - 1;
+    look(Math.min(length, 70) / 35 - 1, 0.25);
   });
 
   // Enter searches, like in a search box. Shift+Enter makes a new line.
@@ -442,6 +534,7 @@ if (board) {
   const shown = document.getElementById("shown");
   const pages = document.querySelector(".board .pages");
   const empty = document.querySelector(".board .empty");
+  const taken = document.getElementById("taken");
   let chosen, page;
 
   // The address has the filters and the page, so links and the back button work.
@@ -456,31 +549,6 @@ if (board) {
     if (number > 1) params.set("page", number);
     return location.pathname + (params.size ? `?${params}` : "");
   };
-
-  // pageLinks makes "Back 1 … 4 5 6 … 18 Next".
-  function pageLinks(last) {
-    const link = (number, text, props = {}) => {
-      const a = node("a", { href: address(number), ...props }, text);
-      a.dataset.page = number;
-      return a;
-    };
-    const links = [];
-    if (page > 1) links.push(link(page - 1, t("Back"), { rel: "prev" }));
-    let before = 0;
-    for (let n = 1; n <= last; n++) {
-      if (n !== 1 && n !== last && Math.abs(n - page) > 1) continue;
-      if (n - before > 1) links.push(node("span", { ariaHidden: "true" }, "…"));
-      const a = link(n, String(n), { ariaLabel: t("Page {1}", n) });
-      if (n === page) {
-        a.setAttribute("aria-current", "page");
-        a.dataset.of = last; // for a phone
-      }
-      links.push(a);
-      before = n;
-    }
-    if (page < last) links.push(link(page + 1, t("Next"), { rel: "next" }));
-    return links;
-  }
 
   function update() {
     // Each button says how many tasks it would show, with the other filters as they are.
@@ -506,9 +574,10 @@ if (board) {
     const number = matching.length === 1 ? board.dataset.one : board.dataset.many.replace("{1}", matching.length);
     const fit = matching.length === 1 ? t("{1} fits these filters", number) : t("{1} fit these filters", number);
     shown.textContent = (filtered ? fit : number) + (last > 1 ? t(", {1} to {2} here", from + 1, from + now.size) : "");
+    if (taken) taken.hidden = filtered; // it counts all of them, not only the ones that fit
     empty.hidden = matching.length > 0;
     pages.hidden = last === 1;
-    pages.replaceChildren(...pageLinks(last));
+    pages.replaceChildren(...pageLinks(page, last, address));
   }
 
   function choose(key, value) {

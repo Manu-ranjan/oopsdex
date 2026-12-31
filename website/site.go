@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/ultradevx/oopsdex/internal/check"
+	payments "github.com/ultradevx/oopsdex/internal/gifts"
 	"github.com/ultradevx/oopsdex/internal/handbook"
 	"github.com/ultradevx/oopsdex/internal/news"
 	"github.com/ultradevx/oopsdex/internal/packages"
@@ -35,11 +36,16 @@ type site struct {
 	URL      string // where the website will be, with / at the end
 	Errors   []entry
 	Checks   []entry
+	Updates  []updatePage      // what changes without an error, see updates.go
+	Malware  []kindOfMalware   // every family, see malware.go
 	Version  string            // the newest release, if we asked GitHub
 	People   []person          // everybody who helped, if we asked GitHub
 	Tasks    []task            // the open tasks that ask for help, if we asked GitHub
 	News     *news.News        // if we asked for them
+	Teas     []tea             // the gifts, the newest first, if we asked the networks
+	gifts    *payments.Gifts   // the same with what the next search needs
 	Today    string            // the day of the build, like 2026-12-17
+	Changed  string            // the day of the newest change in the handbook, if we asked Git
 	Feed     bool              // whether there is a feed of the newest entries, see handbookFeed
 	pictures map[string][]byte // of these people
 	program  map[string][]byte // what the page check/ runs, see buildProgram
@@ -140,9 +146,10 @@ type entry struct {
 	Safe      []string
 	Examples  []string // the files of a security check in examples/security/
 	Links     []string
-	TestedOn  string // like "Laravel 13.49.0, PHP 8.3.6"
-	Evidence  bool
-	Summary   string // for search engines
+	Tests     []handbook.Test // what ran on a real app
+	StepsRan  int             // how many steps of the fix ran in these tests
+	Steps     int             // how many steps the fix has
+	Summary   string          // for search engines
 	Near      []entry
 	Author    *person   // who added it, if we asked GitHub
 	Added     time.Time // when, if we asked Git
@@ -200,7 +207,15 @@ func load(files fs.FS, url string) (*site, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &site{files: files, URL: url, checks: checks}
+	changes, err := handbook.LoadChanges(files)
+	if err != nil {
+		return nil, err
+	}
+	families, err := handbook.LoadFamilies(files)
+	if err != nil {
+		return nil, err
+	}
+	s := &site{files: files, URL: url, checks: checks, Updates: loadUpdates(changes), Malware: kindsOfMalware(families)}
 	if s.languages, err = loadLanguages(languageFiles); err != nil {
 		return nil, err
 	}
@@ -212,28 +227,24 @@ func load(files fs.FS, url string) (*site, error) {
 	}
 	for _, e := range errs {
 		p := entry{Path: "errors/" + e.ID, Title: e.Title, Example: e.Examples[0], WhyTitle: "Cause",
-			Why: markdown(e.Cause), Fix: markdown(e.Fix), Links: e.Links, Summary: summary(e.Cause)}
+			Why: markdown(e.Cause), Links: e.Links, Summary: summary(e.Cause)}
+		p.addFix(e.Fix, e.Tests)
 		for _, pattern := range e.Patterns {
 			p.matchText = append(p.matchText, pattern.String())
 		}
 		p.Message = message(p.matchText, p.Example)
 		p.search = searchItem{p.Path, p.Title, strings.Join(p.Labels(), " / "), p.matchText, e.Examples, e.Cause, e.Fix}
-		if err := s.addEvidence(&p, e.ID); err != nil {
-			return nil, err
-		}
 		s.Errors = append(s.Errors, p)
 	}
 	for _, c := range checks {
 		p := entry{Path: c.ID, Title: c.Title, Example: c.Unsafe[0], WhyTitle: "Risk", Why: markdown(c.Risk),
-			Fix: markdown(c.Fix), Unsafe: c.Unsafe, Safe: c.Safe, Links: c.Links, Summary: summary(c.Risk)}
+			Unsafe: c.Unsafe, Safe: c.Safe, Links: c.Links, Summary: summary(c.Risk)}
+		p.addFix(c.Fix, c.Tests)
 		p.matchText = []string{} // a check for YAML has no patterns, but the search needs a list
 		for _, pattern := range c.Patterns {
 			p.matchText = append(p.matchText, pattern.String())
 		}
 		p.search = searchItem{p.Path, p.Title, "Security / " + strings.Join(p.Labels(), " / "), p.matchText, c.Unsafe, c.Risk, c.Fix}
-		if err := s.addEvidence(&p, c.ID); err != nil {
-			return nil, err
-		}
 		s.Checks = append(s.Checks, p)
 	}
 	addNear(s.Errors)
@@ -277,21 +288,10 @@ func message(patterns []string, example string) string {
 	return example
 }
 
-var tested = regexp.MustCompile(`(?m)^Tested on [0-9-]+ with (.+)\.$`)
-
-func (s *site) addEvidence(e *entry, id string) error {
-	data, err := fs.ReadFile(s.files, "labs/evidence/"+id+".md")
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-	e.Evidence = true
-	if m := tested.FindSubmatch(data); m != nil {
-		e.TestedOn = string(m[1])
-	}
-	return nil
+// addFix writes the fix with what ran on a real app.
+func (e *entry) addFix(fix string, tests []handbook.Test) {
+	e.Fix = markdown(handbook.WithLabels(fix, tests))
+	e.Tests, e.StepsRan, e.Steps = tests, len(handbook.StepsRan(tests)), handbook.StepCount(fix)
 }
 
 // summary makes one line of plain text for search engines, which show about 160 characters.
@@ -324,6 +324,7 @@ type page struct {
 	Systems     []system
 	Hint        string // example words for the search in a list
 	News        *newsPage
+	Update      *updatePage
 	Policy      string // what the browser allows the page to do; empty for pagePolicy
 	Script      string // the page's own script, like "check/report.js"
 }
@@ -334,7 +335,7 @@ func (p page) Texts() (template.JS, error) {
 		return "", nil
 	}
 	var sources [][]byte
-	for _, name := range strings.Fields("page.js " + p.Script) {
+	for _, name := range strings.Fields("page.js pages.js " + p.Script) {
 		data, err := staticFiles.ReadFile("static/" + name)
 		if err != nil {
 			return "", err
@@ -449,14 +450,19 @@ func (s *site) build() (map[string][]byte, error) {
 			return nil, err
 		}
 	}
+	if s.gifts != nil {
+		if files["gifts.json"], err = json.Marshal(s.gifts); err != nil {
+			return nil, err
+		}
+	}
 	for _, l := range s.languages {
 		translated := func(name, template string, p page) error {
 			p.Language, p.Translated = l, true
 			return add(name, template, p)
 		}
 		err = errors.Join(err,
-			translated("index.html", "start.html", page{Title: l.text("Oopsdex: paste your error, get the fix"), Groups: groups(s.Errors), Systems: systems,
-				Description: l.text("Paste an error from your app and see what it means and how to fix it. Free and open source.")}),
+			translated("index.html", "start.html", page{Policy: startPolicy, Script: "check/log.js", Title: l.text("Oopsdex: check your code for security problems"), Groups: groups(s.Errors), Systems: systems,
+				Description: l.text("Find passwords, risky code, packages with known problems and signs of malware. Or paste an error and see how to fix it. Free and open source.")}),
 			translated("errors/index.html", "list.html", page{Path: "errors/", Title: l.text("All errors"), Groups: groups(s.Errors), Hint: "module, port",
 				Description: l.text("{1} errors, explained in simple words: the cause and the fix.", len(s.Errors))}),
 			translated("security/index.html", "list.html", page{Path: "security/", Title: l.text("All security checks"), Groups: groups(s.Checks), Hint: "SQL, HTML",
@@ -465,6 +471,9 @@ func (s *site) build() (map[string][]byte, error) {
 				Description: l.text("Download Oopsdex for Windows, macOS or Linux, or install it with one command. Free and open source.")}),
 			translated("contribute/index.html", "contribute.html", page{Path: "contribute/", Title: l.text("Help build Oopsdex"),
 				Description: l.text("Open tasks for your first pull request, bigger ones, and errors that you solved: what to do, where to start, and how we help.")}),
+			translated("support/index.html", "support.html", page{Path: "support/", Title: l.text("Support Oopsdex"),
+				Description: l.text("How to help Oopsdex: a star, a friend, a report, a translation or a task.")}),
+			donate(translated, l),
 			translated("share/index.html", "share.html", page{Path: "share/", Title: l.text("Share a log without its secrets"), Policy: sharePolicy, Script: "check/share.js",
 				Description: l.text("Paste a log and hide its passwords, keys, tokens, email addresses and public IP addresses before you share it. It stays in your browser.")}),
 			translated("check/index.html", "check.html", page{Path: "check/", Title: l.text("Check your project for security problems"), Policy: checkPolicy, Script: "check/report.js",
@@ -474,14 +483,19 @@ func (s *site) build() (map[string][]byte, error) {
 	err = errors.Join(err,
 		add("news/index.html", "news.html", page{Path: "news/", Title: "News", News: newest,
 			Description: "New versions and security problems of the languages and frameworks that you use, and which version fixes them."}),
-		add("privacy/index.html", "privacy.html", page{Path: "privacy/", Title: "Privacy",
-			Description: "What Oopsdex knows about you: almost nothing. What the website, the program, the online MCP server and our Discord bot do with what you send."}),
+		add("malware/index.html", "malware.html", page{Path: "malware/", Title: "Malware, in simple words", SearchTitle: "List of malware: what each one does, in simple words", Hint: "npm, Lumma",
+			Description: fmt.Sprintf("%d families of malware that have a name: what each one does, in one or two sentences.", s.FamilyCount())}),
+		add("privacy/index.html", "privacy.html", page{Path: "privacy/", Title: "Privacy policy", SearchTitle: "Privacy policy: we never collect your data",
+			Description: "We never collect your data: no accounts, no telemetry, no tracking. Here is what the website, the program, the online MCP server and our Discord bot do, and how you can check it yourself."}),
 		// GitHub shows it for every wrong address, so it needs full links.
 		add("404.html", "missing.html", page{Root: s.URL, Title: notFound}),
 	)
 	for _, e := range append(append([]entry{}, s.Errors...), s.Checks...) {
 		err = errors.Join(err, add(e.Path+"/index.html", "entry.html",
 			page{Path: e.Path + "/", Title: shareTitle(e), SearchTitle: pageTitle(e), Description: e.Summary, Entry: e}))
+	}
+	for _, p := range s.updatePages() {
+		err = errors.Join(err, add(p.Path+"index.html", "update.html", p))
 	}
 	if err != nil {
 		return nil, err
@@ -502,6 +516,14 @@ func (s *site) build() (map[string][]byte, error) {
 	if files["check/data.json"], err = s.checkData(); err != nil {
 		return nil, err
 	}
+	if files["check/cause.json"], err = s.causeData(); err != nil {
+		return nil, err
+	}
+	data, err := s.openData()
+	if err != nil {
+		return nil, err
+	}
+	maps.Copy(files, data)
 	cards, err := s.shareCards()
 	if err != nil {
 		return nil, err
@@ -551,7 +573,7 @@ func pageTitle(e entry) string {
 // keep files for a while, and the new name stops them from mixing a new page with old files.
 func addVersion(files map[string][]byte) {
 	kept := []string{"style.css", "page.js", "texts.js", "search.js", "search.json", "check/report.js", "check/share.js", "check/worker.js", "check/run.js",
-		"check/files.js", "check/data.json", "check/program.wasm.gz", "check/wasm_exec.js"}
+		"check/files.js", "check/program.js", "check/log.js", "check/data.json", "check/cause.json", "check/program.wasm.gz", "check/wasm_exec.js"}
 	hash := sha256.New()
 	for _, name := range kept {
 		hash.Write(files[name])
@@ -574,9 +596,14 @@ func addVersion(files map[string][]byte) {
 func sitemap(addresses []string) []byte {
 	var out bytes.Buffer
 	out.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" +
-		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
-	for _, a := range addresses {
-		fmt.Fprintf(&out, "<url><loc>%s</loc></url>\n", template.HTMLEscapeString(a))
+		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">` + "\n")
+	for i, a := range addresses {
+		a = template.HTMLEscapeString(a)
+		var logo string
+		if i == 0 { // the home page
+			logo = "<image:image><image:loc>" + a + "oopsdex-logo.png</image:loc></image:image>"
+		}
+		fmt.Fprintf(&out, "<url><loc>%s</loc>%s</url>\n", a, logo)
 	}
 	out.WriteString("</urlset>\n")
 	return out.Bytes()
@@ -591,6 +618,9 @@ func (s *site) searchData() ([]byte, error) {
 	for _, e := range s.Errors {
 		out.Errors = append(out.Errors, e.search)
 	}
+	for _, u := range s.Updates {
+		out.Errors = append(out.Errors, u.search())
+	}
 	for _, c := range s.Checks {
 		out.Checks = append(out.Checks, c.search)
 	}
@@ -602,6 +632,8 @@ var functions = template.FuncMap{
 	"before":    func(e entry) string { b, _, _ := strings.Cut(e.Example, e.Message); return b },
 	"after":     func(e entry) string { _, a, _ := strings.Cut(e.Example, e.Message); return a },
 	"logo":      logo,
+	"anchor":    anchor,
+	"facts":     facts,
 	"date":      date,
 	"checksums": func() string { return newest + "checksums.txt" },
 	"short":     func(link string) string { return strings.TrimSuffix(strings.TrimPrefix(link, "https://"), "/") },

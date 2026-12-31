@@ -7,24 +7,31 @@ import (
 
 // shortHelp is what "oopsdex help" prints: every command once. "oopsdex help --all" prints
 // usage, with every option.
-const shortHelp = `Oopsdex tells you what is wrong with your app, why, and how to fix it.
+const shortHelp = `Oopsdex finds security problems in your code and signs of malware on your computer.
+It explains errors, and how to fix them.
+
+Security
+  oopsdex check [folder]       possible security problems and passwords in your code
+  oopsdex check --staged       only what is staged for the next commit
+  oopsdex packages [folder]    packages with known security problems
+  oopsdex guard [folder]       signs of malware on this computer and in the npm packages
+  oopsdex guard --file <program>   look at a program before you start it
+  oopsdex watch [folder]       the outside addresses in your code
 
 Errors
   oopsdex explain <file>       explain the errors in a log
   oopsdex explain "<error>"    explain an error you paste, or search with a few words
   oopsdex explain --clipboard  explain the error you copied
   oopsdex explain              explain the last command that failed. It needs: oopsdex hook
+  oopsdex cause <file>         the error in a long log that made the rest fail
   oopsdex run -- <command>     run a command, and explain its errors if it fails
   oopsdex run --watch -- <command>   the same, and again after each change in this folder
   oopsdex redact <file>        a log without passwords and personal data, to share it
 
 Your project
-  oopsdex check [folder]       possible security problems and passwords in your code
-  oopsdex check --staged       only what is staged for the next commit
-  oopsdex packages [folder]    packages with known security problems
-  oopsdex watch [folder]       the outside addresses in your code
-  oopsdex doctor [folder]      all of it, in a few lines
-  oopsdex dashboard [folder]   errors and security problems in one screen
+  oopsdex doctor [folder]      code, logs, packages, versions and services in a few lines
+  oopsdex dashboard [folder]   security problems and errors in one screen
+  oopsdex changes [folder]     what an update of your framework changes without an error
 
 Handbook
   oopsdex list [stack]         everything that Oopsdex knows, like: oopsdex list laravel
