@@ -305,9 +305,9 @@ and then one `git cat-file --batch` for their content, because starting Git for 
 long. The settings of a project can name programs that Git starts, so it only uses commands that
 don't start any, and a test checks that.
 
-`--exclude` is in `internal/project/exclude.go`. Every walk of `check` and `dashboard` goes
-through it, so what is left out isn't counted anywhere. `packages`, `watch`, `scan` and `mcp`
-don't have the option.
+`--exclude` is in `internal/project/exclude.go`. Every walk of `check`, `watch` and
+`dashboard` goes through it, so what is left out isn't counted anywhere. `packages`, `scan` and
+`mcp` don't have the option.
 
 The checks in `handbook/security/secrets/` look for passwords and keys, and differ a little:
 
